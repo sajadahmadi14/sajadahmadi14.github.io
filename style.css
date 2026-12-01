@@ -1279,6 +1279,16 @@ h2 em {
   will-change: transform;
 }
 
+/* University logos in the flight-log side panel */
+.ml-logo {
+  width: 28px;
+  height: 28px;
+  margin: -4px 9px 0 0;
+  object-fit: contain;
+  vertical-align: middle;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
+}
+
 /* If the map libraries can't load, show just the three stops */
 .flight.no-globe .flight-canvas,
 .flight.no-globe .flight-plane { display: none; }

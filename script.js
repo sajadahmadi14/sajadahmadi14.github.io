@@ -293,12 +293,18 @@
     }
 
     // [longitude, latitude]. closeName/closeTag replace the label once the camera is zoomed right in.
+    // logo: the university's logo, drawn as a small round badge next to the city.
     const CITIES = [
-      { name: 'Ahvaz', coords: [48.6706, 31.3183], tag: 'B.S. · 2016–2021' },
-      { name: 'Tehran', coords: [51.389, 35.6892], tag: 'M.S. · 2021–2024' },
-      { name: 'Nashville', coords: [-86.8027, 36.1447], tag: 'Ph.D. · 2024–',
+      { name: 'Ahvaz', coords: [48.6706, 31.3183], tag: 'B.S. · 2016–2021', logo: 'logos/chamran.png?v=2' },
+      { name: 'Tehran', coords: [51.389, 35.6892], tag: 'M.S. · 2021–2024', logo: 'logos/sharif.png?v=2' },
+      { name: 'Nashville', coords: [-86.8027, 36.1447], tag: 'Ph.D. · 2024–', logo: 'logos/vanderbilt.png?v=2',
         closeName: 'Vanderbilt University', closeTag: 'Nashville, TN · Ph.D. · 2024–' },
     ];
+    CITIES.forEach((c) => {
+      c.img = new Image();
+      c.img.onload = () => requestDraw();
+      c.img.src = c.logo;
+    });
     // When each flight happens, as a share of the scroll through this section (0 → 1)
     const LEGS = [
       { from: 0, to: 1, start: 0.08, end: 0.28 },
@@ -326,6 +332,18 @@
     const sphere = { type: 'Sphere' };
     const graticule = d3.geoGraticule10();
     const fineGraticule = d3.geoGraticule().step([1, 1])();
+
+    // A university logo floating on the map (no backing shape), with a soft shadow so it
+    // stands out against both ocean and land. rb is half the space it may take up.
+    const drawBadge = (img, bx, by, rb) => {
+      if (!img || !img.complete || !img.naturalWidth) return;
+      const s = (rb * 2.2) / Math.max(img.naturalWidth, img.naturalHeight);
+      const w = img.naturalWidth * s, h = img.naturalHeight * s;
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.75)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 2;
+      ctx.drawImage(img, bx - w / 2, by - h / 2, w, h);
+      ctx.restore();
+    };
     const route = { type: 'LineString', coordinates: CITIES.map((c) => c.coords) };
     const legInterp = LEGS.map((l) => d3.geoInterpolate(CITIES[l.from].coords, CITIES[l.to].coords));
     const legKm = LEGS.map((l) => d3.geoDistance(CITIES[l.from].coords, CITIES[l.to].coords) * EARTH_KM);
@@ -500,6 +518,19 @@
         ctx.fillStyle = 'rgba(170, 179, 212, 0.95)';
         ctx.font = '500 11px "JetBrains Mono", monospace';
         ctx.fillText(close ? c.closeTag : c.tag, lx, ly + (close ? 24 : 16));
+
+        // university logo badge: under the label normally, beside it when cities crowd together
+        // (never to the right of the dot, where the parked plane would cover it)
+        const rb = z < 1.5 ? 12 : close ? 26 : 18;
+        let bx = x, by = ly + (close ? 24 : 16) + rb + 12;
+        if (crowded) {
+          ctx.font = '600 14px Inter, sans-serif';
+          const textW = Math.max(ctx.measureText(c.name).width, (() => { ctx.font = '500 11px "JetBrains Mono", monospace'; return ctx.measureText(c.tag).width; })());
+          bx = lx - textW - rb - 10; by = ly + 4;
+        } else if (crowdedAbove) {
+          by = ly - 14 - rb - 6;
+        }
+        drawBadge(c.img, bx, by, rb);
         ctx.textAlign = 'start';
       });
 
