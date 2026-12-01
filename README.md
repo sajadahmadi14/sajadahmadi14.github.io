@@ -22,7 +22,7 @@ The menu and footer are repeated at the top and bottom of every page. If you add
 The text comes from the October 2026 CV. To update it, edit the page directly.
 If you mark something as unfinished with `class="todo"`, it shows a dotted amber underline.
 
-- **Photo (the astronaut's face):** `photo.jpg` is a 640×640 crop of "Professional Portrait with Greenery and Red Tie.png". To change it, replace `photo.jpg` with another square headshot. Keep the eyes a little above the middle, because the raised visor covers the top of the window. The face appears when visitors scroll and the gold visor lifts.
+- **Photo (the astronaut's face):** `photo.jpg` is a 640×640 headshot (December 2026) with the room background removed, using macOS's on-device person segmentation. It sits on a starry navy backdrop with a soft cyan rim light. To change it, replace `photo.jpg` with another square headshot, then bump the `photo.jpg?v=` number in `index.html`. Keep the eyes a little above the middle, because the raised visor covers the top of the window. The face appears when visitors scroll and the gold visor lifts.
 - **Co-first authorship:** on equal-contribution entries your name is listed first, with `*` and an "equal contribution" note.
 - **CV:** replace `cv.pdf` with the new version. Remove your phone number first, since the file is public.
 - **Email:** `Sajad.Ahmadinabi@vanderbilt.edu` appears in `index.html` and `contact.html`.

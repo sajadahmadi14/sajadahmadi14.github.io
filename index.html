@@ -161,8 +161,9 @@
                 <!-- Inside the helmet: your face -->
                 <g clip-path="url(#astro-window)">
                   <rect x="70" y="55" width="180" height="180" fill="#0b1220"/>
-                  <!-- Your photo (photo.jpg, a square headshot). To change it, replace photo.jpg. -->
-                  <image href="photo.jpg" x="74" y="59" width="172" height="172" preserveAspectRatio="xMidYMid slice"/>
+                  <!-- Your photo (photo.jpg: square headshot, background removed, on a space backdrop).
+                       To change it, replace photo.jpg and bump the ?v= number so browsers fetch the new one. -->
+                  <image href="photo.jpg?v=2" x="74" y="59" width="172" height="172" preserveAspectRatio="xMidYMid slice"/>
                   <circle cx="160" cy="145" r="86" fill="url(#astro-glass)"/>
                 </g>
 
