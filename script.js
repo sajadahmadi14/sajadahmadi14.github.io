@@ -274,9 +274,299 @@
     window.addEventListener('load', requestUpdate);
   })();
 
+  /* ---------- Flight log: a paper plane flies Ahvaz → Tehran → Nashville over a 3D globe ----------
+     Uses d3-geo + topojson (loaded from jsDelivr on the home page) and world-atlas country shapes. */
+  (() => {
+    const section = document.getElementById('flight');
+    if (!section) return;
+
+    const d3 = window.d3;
+    const topo = window.topojson;
+    const canvas = section.querySelector('.flight-canvas');
+    const plane = section.querySelector('.flight-plane');
+    const items = [...section.querySelectorAll('.mission-log li')];
+    const flownEl = section.querySelector('[data-flown]');
+    const nowEl = section.querySelector('[data-now]');
+    if (!d3 || !d3.geoOrthographic || !topo || !canvas.getContext) {
+      section.classList.add('no-globe');
+      return;
+    }
+
+    // [longitude, latitude]. closeName/closeTag replace the label once the camera is zoomed right in.
+    const CITIES = [
+      { name: 'Ahvaz', coords: [48.6706, 31.3183], tag: 'B.S. · 2016–2021' },
+      { name: 'Tehran', coords: [51.389, 35.6892], tag: 'M.S. · 2021–2024' },
+      { name: 'Nashville', coords: [-86.8027, 36.1447], tag: 'Ph.D. · 2024–',
+        closeName: 'Vanderbilt University', closeTag: 'Nashville, TN · Ph.D. · 2024–' },
+    ];
+    // When each flight happens, as a share of the scroll through this section (0 → 1)
+    const LEGS = [
+      { from: 0, to: 1, start: 0.08, end: 0.28 },
+      { from: 1, to: 2, start: 0.40, end: 0.84 },
+    ];
+    // Camera zoom over the scroll: close over Iran for the first hop, all the way out for the
+    // long flight, then down over Tennessee and finally right onto Vanderbilt.
+    const ZOOM = [[0, 8], [0.30, 8], [0.45, 1.05], [0.76, 1.05], [0.88, 14], [0.91, 14], [0.98, 70], [1, 70]];
+    // Map labels that appear once the camera is close
+    const PLACES = [
+      { text: 'IRAN', coords: [54.5, 32.6], minZoom: 4 },
+      { text: 'IRAQ', coords: [43.8, 33.2], minZoom: 4 },
+      { text: 'PERSIAN GULF', coords: [51.2, 27.6], minZoom: 4 },
+      { text: 'CASPIAN SEA', coords: [51.0, 38.6], minZoom: 4 },
+      { text: 'TENNESSEE', coords: [-85.4, 35.5], minZoom: 8 },
+      { text: 'KENTUCKY', coords: [-85.9, 37.1], minZoom: 8 },
+    ];
+    const EARTH_KM = 6371;
+    const PLANE_HEADING = -17.2;   // the drawing's nose points this many degrees above horizontal
+    const TAU = Math.PI * 2;
+
+    const ctx = canvas.getContext('2d');
+    const projection = d3.geoOrthographic().clipAngle(90).precision(0.3);
+    const path = d3.geoPath(projection, ctx);
+    const sphere = { type: 'Sphere' };
+    const graticule = d3.geoGraticule10();
+    const fineGraticule = d3.geoGraticule().step([1, 1])();
+    const route = { type: 'LineString', coordinates: CITIES.map((c) => c.coords) };
+    const legInterp = LEGS.map((l) => d3.geoInterpolate(CITIES[l.from].coords, CITIES[l.to].coords));
+    const legKm = LEGS.map((l) => d3.geoDistance(CITIES[l.from].coords, CITIES[l.to].coords) * EARTH_KM);
+    const smooth = (t) => t * t * (3 - 2 * t);
+
+    let land = null, borders = null, states = null;
+    fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+      .then((r) => r.json())
+      .then((world) => {
+        land = topo.feature(world, world.objects.land);
+        borders = topo.mesh(world, world.objects.countries, (a, b) => a !== b);
+        requestDraw();
+      })
+      .catch(() => { /* globe still works without country shapes */ });
+    // US state borders, for the dive into Tennessee
+    fetch('https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json')
+      .then((r) => r.json())
+      .then((us) => {
+        states = topo.mesh(us, us.objects.states, (a, b) => a !== b);
+        requestDraw();
+      })
+      .catch(() => { /* optional detail */ });
+
+    // Where the plane is at scroll progress p
+    const stateAt = (p) => {
+      let km = 0;
+      for (let i = 0; i < LEGS.length; i++) {
+        const L = LEGS[i];
+        if (p < L.start) return { coords: CITIES[L.from].coords, leg: i, t: 0, km, city: L.from };
+        if (p <= L.end) {
+          const t = smooth((p - L.start) / (L.end - L.start));
+          return { coords: legInterp[i](t), leg: i, t, km: km + legKm[i] * t, city: t >= 1 ? L.to : null };
+        }
+        km += legKm[i];
+      }
+      const last = LEGS[LEGS.length - 1];
+      return { coords: CITIES[last.to].coords, leg: LEGS.length - 1, t: 1, km, city: last.to };
+    };
+
+    const zoomAt = (p) => {
+      for (let i = 1; i < ZOOM.length; i++) {
+        if (p <= ZOOM[i][0]) {
+          const [p0, z0] = ZOOM[i - 1], [p1, z1] = ZOOM[i];
+          return z0 + (z1 - z0) * smooth((p - p0) / (p1 - p0));
+        }
+      }
+      return ZOOM[ZOOM.length - 1][1];
+    };
+
+    // Canvas size, globe centre/radius, and a fixed star field
+    let W = 0, H = 0, cx = 0, cy = 0, R = 1, stars = [];
+    const narrow = window.matchMedia('(max-width: 980px)');
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.clientWidth;
+      H = canvas.clientHeight;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (narrow.matches) {
+        cx = W / 2; cy = H * 0.68; R = Math.min(W, H * 0.6) * 0.44;
+      } else {
+        const sceneLeft = Math.max(0, (W - 1140) / 2) + 410;   // same column as the rocket scene
+        cx = (sceneLeft + W) / 2; cy = 88 + (H - 88) / 2; R = Math.min(W - sceneLeft, H - 88) * 0.42;
+      }
+      projection.clipExtent([[-20, -20], [W + 20, H + 20]]);   // skip drawing off-screen map when zoomed in
+      stars = Array.from({ length: Math.round((W * H) / 3200) }, () => ({
+        x: Math.random() * W, y: Math.random() * H, r: Math.random() < 0.08 ? 1.6 : 0.9, a: 0.25 + Math.random() * 0.6,
+      }));
+    };
+
+    let progress = 0, heading = PLANE_HEADING;
+    const draw = (now = 0) => {
+      const p = progress;
+      const st = stateAt(p);
+      const z = zoomAt(p);
+      const r = R * z;
+      projection.scale(r).translate([cx, cy]).rotate([-st.coords[0], -st.coords[1]]);
+
+      ctx.clearRect(0, 0, W, H);
+      for (const s of stars) {
+        ctx.fillStyle = `rgba(255, 255, 255, ${s.a})`;
+        ctx.fillRect(s.x, s.y, s.r, s.r);
+      }
+
+      // atmosphere glow + ocean
+      const glow = ctx.createRadialGradient(cx, cy, r * 0.92, cx, cy, r * 1.2);
+      glow.addColorStop(0, 'rgba(103, 232, 249, 0)');
+      glow.addColorStop(0.35, 'rgba(103, 232, 249, 0.22)');
+      glow.addColorStop(1, 'rgba(167, 139, 250, 0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(cx, cy, r * 1.2, 0, TAU); ctx.fill();
+      const ocean = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.4, r * 0.1, cx, cy, r);
+      ocean.addColorStop(0, '#16244d');
+      ocean.addColorStop(1, '#060a1a');
+      ctx.fillStyle = ocean;
+      ctx.beginPath(); path(sphere); ctx.fill();
+
+      // grid lines (a finer 1° grid fades in when zoomed in), land, borders
+      ctx.strokeStyle = 'rgba(199, 210, 254, 0.08)'; ctx.lineWidth = 0.7;
+      ctx.beginPath(); path(graticule); ctx.stroke();
+      if (z > 4) {
+        ctx.strokeStyle = `rgba(199, 210, 254, ${Math.min(0.07, (z - 4) * 0.012)})`; ctx.lineWidth = 0.6;
+        ctx.beginPath(); path(fineGraticule); ctx.stroke();
+      }
+      if (land) {
+        ctx.fillStyle = 'rgba(103, 232, 249, 0.12)';
+        ctx.strokeStyle = 'rgba(103, 232, 249, 0.6)'; ctx.lineWidth = 0.9;
+        ctx.beginPath(); path(land); ctx.fill(); ctx.stroke();
+      }
+      if (borders) {
+        ctx.strokeStyle = `rgba(103, 232, 249, ${z > 3 ? 0.4 : 0.2})`; ctx.lineWidth = z > 3 ? 0.9 : 0.5;
+        ctx.beginPath(); path(borders); ctx.stroke();
+      }
+      if (states && z > 1.5) {
+        ctx.strokeStyle = `rgba(103, 232, 249, ${Math.min(0.35, (z - 1.5) * 0.06)})`; ctx.lineWidth = 0.8;
+        ctx.beginPath(); path(states); ctx.stroke();
+      }
+
+      // country, sea and state names once the camera is close
+      const view = st.coords;
+      ctx.textAlign = 'center';
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      for (const pl of PLACES) {
+        if (z < pl.minZoom || d3.geoDistance(pl.coords, view) > 1.4) continue;
+        const [x, y] = projection(pl.coords);
+        ctx.fillStyle = `rgba(170, 179, 212, ${Math.min(0.6, (z - pl.minZoom) * 0.15)})`;
+        ctx.fillText(pl.text.split('').join(' '), x, y);
+      }
+      ctx.textAlign = 'start';
+
+      // whole route (dotted) and the part already flown (glowing pink)
+      ctx.setLineDash([3, 7]); ctx.strokeStyle = 'rgba(234, 240, 255, 0.4)'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); path(route); ctx.stroke(); ctx.setLineDash([]);
+      const flown = [];
+      for (let i = 0; i < st.leg; i++) flown.push([CITIES[LEGS[i].from].coords, CITIES[LEGS[i].to].coords]);
+      if (st.t > 0) flown.push([CITIES[LEGS[st.leg].from].coords, st.coords]);
+      if (flown.length) {
+        ctx.save();
+        ctx.shadowColor = 'rgba(244, 114, 182, 0.9)'; ctx.shadowBlur = 12;
+        ctx.strokeStyle = '#f9a8d4'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+        ctx.beginPath(); path({ type: 'MultiLineString', coordinates: flown }); ctx.stroke();
+        ctx.restore();
+      }
+
+      // cities on the visible side of the globe
+      const centre = st.coords;
+      const onScreen = CITIES.map((c) => (d3.geoDistance(c.coords, centre) > Math.PI / 2 - 0.05 ? null : projection(c.coords)));
+      CITIES.forEach((c, i) => {
+        if (!onScreen[i]) return;
+        const [x, y] = onScreen[i];
+        const reached = p >= (i === 0 ? 0 : LEGS[i - 1].end);
+        // when zoomed out, Ahvaz and Tehran are close together: the earlier city's label goes on its left,
+        // the later city's label goes above its dot
+        const near = (j) => onScreen[j] && Math.hypot(onScreen[j][0] - x, onScreen[j][1] - y) < 80;
+        const crowded = CITIES.some((_, j) => j > i && near(j));
+        const crowdedAbove = CITIES.some((_, j) => j < i && near(j));
+        const pulse = reduceMotion ? 0.5 : (Math.sin(now / 500 + i) + 1) / 2;
+        ctx.strokeStyle = reached ? `rgba(244, 114, 182, ${0.25 + 0.35 * pulse})` : 'rgba(234, 240, 255, 0.3)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(x, y, 7 + pulse * 6, 0, TAU); ctx.stroke();
+        ctx.fillStyle = reached ? '#f472b6' : '#eaf0ff';
+        ctx.beginPath(); ctx.arc(x, y, 4.5, 0, TAU); ctx.fill();
+        // labels sit under the dot, so the plane (flying just above the route) never covers them
+        const close = c.closeName && z > 25;             // zoomed right onto the campus
+        const lx = crowded ? x - 16 : x;
+        const ly = crowded ? y + 2 : crowdedAbove ? y - 34 : y + 28;
+        ctx.textAlign = crowded ? 'right' : 'center';
+        ctx.fillStyle = '#eaf0ff';
+        ctx.font = close ? '600 17px Inter, sans-serif' : '600 14px Inter, sans-serif';
+        ctx.fillText(close ? c.closeName : c.name, lx, ly + (close ? 4 : 0));
+        ctx.fillStyle = 'rgba(170, 179, 212, 0.95)';
+        ctx.font = '500 11px "JetBrains Mono", monospace';
+        ctx.fillText(close ? c.closeTag : c.tag, lx, ly + (close ? 24 : 16));
+        ctx.textAlign = 'start';
+      });
+
+      // the paper plane sits on its position, nose along the route
+      const [px, py] = projection(st.coords);
+      let target = null;
+      if (st.city === null) target = legInterp[st.leg](Math.min(1, st.t + 0.02));
+      else if (st.city < CITIES.length - 1) target = legInterp[st.city](0.02);   // waiting: face the next leg
+      if (target) {
+        const [tx, ty] = projection(target);
+        if (Math.hypot(tx - px, ty - py) > 0.5) heading = (Math.atan2(ty - py, tx - px) * 180) / Math.PI;
+      } else {
+        // landed at the last stop: face the way it flew in (also right after a jump straight here)
+        const [ax, ay] = projection(legInterp[LEGS.length - 1](0.995));
+        if (Math.hypot(px - ax, py - ay) > 0.5) heading = (Math.atan2(py - ay, px - ax) * 180) / Math.PI;
+      }
+      // Face left or right (mirror the drawing), then bank toward the route by at most ±28°,
+      // since the 3/4-view sketch looks odd when rotated steeply.
+      const left = Math.cos((heading * Math.PI) / 180) < 0;
+      const base = left ? 180 - PLANE_HEADING : PLANE_HEADING;
+      let bank = ((heading - base + 540) % 360) - 180;
+      bank = Math.max(-28, Math.min(28, bank));
+      const bob = reduceMotion ? 0 : Math.sin(now / 650) * 3;
+      const lift = plane.offsetHeight * 0.42;            // fly just above the route line
+      const x = canvas.offsetLeft + px;
+      const y = canvas.offsetTop + py - lift + bob;
+      plane.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-60%, -36%) rotate(${bank.toFixed(2)}deg) scaleX(${left ? -1 : 1})`;
+
+      // side panel
+      let current = 0;
+      items.forEach((li, i) => { if (p >= (parseFloat(li.dataset.at) || 0) - 0.0005) current = i; });
+      items.forEach((li, i) => {
+        li.classList.toggle('done', i < current);
+        li.classList.toggle('active', i === current);
+      });
+      if (flownEl) flownEl.textContent = `${Math.round(st.km).toLocaleString('en-US')} km`;
+      if (nowEl) nowEl.textContent = st.city === null ? `→ ${CITIES[LEGS[st.leg].to].name}` : CITIES[st.city].name;
+      section.classList.toggle('launched', p > 0.02);
+    };
+
+    // Scroll position → progress; redraw continuously only while the section is on screen
+    let visible = false, raf = null;
+    const measure = () => {
+      const total = section.offsetHeight - window.innerHeight;
+      progress = clamp01(-section.getBoundingClientRect().top / Math.max(1, total));
+    };
+    const loop = (now) => {
+      measure();
+      draw(now);
+      raf = visible && !reduceMotion ? requestAnimationFrame(loop) : null;
+    };
+    const requestDraw = () => { if (!raf) raf = requestAnimationFrame(loop); };
+
+    resize();
+    measure();
+    draw();
+    window.addEventListener('resize', () => { resize(); requestDraw(); });
+    window.addEventListener('scroll', () => { if (reduceMotion || !visible) requestDraw(); }, { passive: true });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) requestDraw();
+    }).observe(section);
+  })();
+
   /* ---------- Rocket journey: scroll moves the rocket from Earth to the Moon ---------- */
   (() => {
-    const section = document.querySelector('.journey');
+    const section = document.getElementById('journey');
     if (!section) return;
 
     const path = section.querySelector('#flight-path');

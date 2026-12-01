@@ -21,8 +21,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
-  <script src="script.js?v=9" defer></script>
+  <link rel="stylesheet" href="style.css?v=16">
+  <!-- Map libraries for the flight-log globe (home page only) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script src="https://cdn.jsdelivr.net/npm/d3-array@3/dist/d3-array.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js" defer></script>
+  <script src="script.js?v=16" defer></script>
 </head>
 <body id="top">
   <div class="bg-grid" aria-hidden="true"></div>
@@ -215,7 +220,50 @@
         </div>
       </div>
 
-      <a href="#journey" class="scroll-cue" aria-label="Scroll to the mission log"><span></span></a>
+      <a href="#flight" class="scroll-cue" aria-label="Scroll to the flight log"><span></span></a>
+    </section>
+
+    <!-- ===================== Flight log: paper plane over a 3D globe ===================== -->
+    <!-- Scrolling flies the paper plane Ahvaz → Tehran → Nashville; the globe turns to follow it.
+         The cities and timing live in script.js (look for "Flight log"). -->
+    <section class="journey flight" id="flight" aria-labelledby="flight-title">
+      <div class="journey-sticky">
+        <canvas class="flight-canvas" aria-hidden="true"></canvas>
+        <img class="flight-plane" src="plane.png?v=2" alt="" aria-hidden="true">
+
+        <div class="container journey-ui">
+          <div class="journey-head">
+            <span class="section-num">Flight log</span>
+            <h2 id="flight-title">From Ahvaz <em>to Nashville</em></h2>
+            <p class="journey-sub">Three cities, one paper plane.</p>
+          </div>
+
+          <dl class="hud">
+            <div><dt>Distance flown</dt><dd data-flown>0 km</dd></div>
+            <div><dt>Now</dt><dd data-now>Ahvaz</dd></div>
+          </dl>
+
+          <ol class="mission-log">
+            <li data-at="0">
+              <span class="ml-num">01</span>
+              <div><b>Ahvaz, Iran</b><p>B.S. in Electrical Engineering, Shahid Chamran University (2016&ndash;2021).</p></div>
+            </li>
+            <li data-at="0.28">
+              <span class="ml-num">02</span>
+              <div><b>Tehran, Iran</b><p>M.S. in Biomedical Engineering, Sharif University of Technology (2021&ndash;2024).</p></div>
+            </li>
+            <li data-at="0.84">
+              <span class="ml-num">03</span>
+              <div><b>Vanderbilt University, Nashville</b><p>Graduate researcher since 2024, Ph.D. in Computer Science since 2026.</p></div>
+            </li>
+          </ol>
+        </div>
+
+        <p class="journey-hint">
+          Scroll to take off
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </p>
+      </div>
     </section>
 
     <!-- ===================== Rocket journey ===================== -->
