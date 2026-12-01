@@ -456,7 +456,8 @@
         b.classList.toggle('is-active', on);
         b.setAttribute('aria-pressed', String(on));
       });
-      document.querySelectorAll('.pub').forEach((pub) => {
+      // Only papers carry a data-type; talks and posters stay visible
+      document.querySelectorAll('.pub[data-type]').forEach((pub) => {
         pub.hidden = !(type === 'all' || pub.dataset.type === type);
       });
     });

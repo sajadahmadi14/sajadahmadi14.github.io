@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research · Sajad Ahmadinabi</title>
-  <meta name="description" content="Research by Sajad Ahmadinabi.">
+  <meta name="description" content="Research by Sajad Ahmadinabi: machine learning for high-dimensional biological data, primate neural data analysis and focused ultrasound neuromodulation.">
   <meta name="theme-color" content="#05060f">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Research · Sajad Ahmadinabi">
@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
-  <script src="script.js?v=7" defer></script>
+  <link rel="stylesheet" href="style.css?v=9">
+  <script src="script.js?v=9" defer></script>
 </head>
 <body id="top">
   <div class="bg-grid" aria-hidden="true"></div>
@@ -59,10 +59,15 @@
       <div class="container">
         <span class="section-num reveal">01 / Research</span>
         <h1 class="page-title reveal" style="--d:1">What I <em>work on</em></h1>
-        <p class="page-sub reveal" style="--d:2"><span class="todo">One or two lines that sum up your research program: the big question you're chasing and why it matters.</span></p>
+        <p class="page-sub reveal" style="--d:2">
+          I develop machine learning methods for high-dimensional biological data, and apply them to neural
+          recordings and genomics. In the lab, I study how cortical and thalamic circuits support learning,
+          memory and flexible choice.
+        </p>
       </div>
     </header>
 
+    <!-- ===================== Research areas ===================== -->
     <section class="section section-tight" aria-label="Research areas">
       <div class="container">
         <div class="cards">
@@ -70,32 +75,170 @@
             <div class="card-icon">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
             </div>
-            <h3 class="todo">Research area one</h3>
-            <p class="todo">One or two sentences on what you study here, how you approach it, and why it matters.</p>
-            <ul class="tags"><li>keyword</li><li>keyword</li><li>keyword</li></ul>
+            <h3>Machine learning for biological data</h3>
+            <p>Methods for high-dimensional biological data, built on sequence models, representation learning and probabilistic modeling, with applications in genomics and neural data.</p>
+            <ul class="tags"><li>sequence models</li><li>representation learning</li><li>probabilistic models</li></ul>
           </article>
 
           <article class="card reveal" style="--d:1">
             <div class="card-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
             </div>
-            <h3 class="todo">Research area two</h3>
-            <p class="todo">One or two sentences on what you study here, how you approach it, and why it matters.</p>
-            <ul class="tags"><li>keyword</li><li>keyword</li><li>keyword</li></ul>
+            <h3>Neural data analysis</h3>
+            <p>Analyzing multi-session electrophysiology from macaque anterior cingulate cortex and striatum with encoding models, decoding, and trial-history analyses of choice behavior.</p>
+            <ul class="tags"><li>electrophysiology</li><li>encoding &amp; decoding</li><li>choice behavior</li></ul>
           </article>
 
           <article class="card reveal" style="--d:2">
             <div class="card-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
             </div>
-            <h3 class="todo">Research area three</h3>
-            <p class="todo">One or two sentences on what you study here, how you approach it, and why it matters.</p>
-            <ul class="tags"><li>keyword</li><li>keyword</li><li>keyword</li></ul>
+            <h3>Focused ultrasound neuromodulation</h3>
+            <p>Using transcranial focused ultrasound to causally test the roles of the anterior and mediodorsal thalamus in set shifting, working-memory updating and sequence learning in nonhuman primates.</p>
+            <ul class="tags"><li>transcranial ultrasound</li><li>thalamus</li><li>working memory</li></ul>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- ===================== Selected projects ===================== -->
+    <section class="section" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-num">Selected projects</span>
+            <h2 id="projects-title">Things I've <em>built</em></h2>
+          </div>
+          <a class="text-link" href="https://github.com/sajadahmadi14">Code on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+
+        <div class="cards cards-2">
+          <article class="card reveal">
+            <span class="card-meta">2022&ndash;2024 · IEEE WiMob 2024 · first author</span>
+            <h3>Probabilistic modeling for IoT air-quality monitoring</h3>
+            <p>Deployed low-cost LoRa sensor nodes measuring gas concentration, temperature and light in schools, warehouses, medical centers and supermarkets in rural Khuzestan, Iran. Clustered real-time readings with k-means and fit Markov models of air-quality state transitions, updated online from the network.</p>
+            <ul class="tags"><li>Markov models</li><li>k-means</li><li>IoT sensing</li></ul>
+          </article>
+
+          <article class="card reveal" style="--d:1">
+            <span class="card-meta">2021&ndash;2024 · IEEE TMC 2025</span>
+            <h3>Deep meta-reinforcement learning under partial observability</h3>
+            <p>Contributed to a UAV search-and-rescue framework modeled as a POMDP, with an LSTM policy trained by policy gradient and extended with MAML meta-RL. In field tests, meta-RL cut search time slots from 141 to 50 and used 57% less UAV energy than deep RL.</p>
+            <ul class="tags"><li>meta-RL</li><li>LSTM</li><li>POMDP</li></ul>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-meta">2022&ndash;2023 · IEEE ICEE 2023</span>
+            <h3>Manifold learning for physical-layer key generation</h3>
+            <p>Contributed to a key-generation scheme that reduces LoRa signal-strength measurements with manifold learning (LLE, LTSA), then applies error-correction coding and hashing. An attacker node 50&nbsp;cm away still had a 20% bit disagreement rate with the legitimate key.</p>
+            <ul class="tags"><li>manifold learning</li><li>security</li><li>LoRa</li></ul>
+          </article>
+
+          <article class="card reveal" style="--d:1">
+            <span class="card-meta">2021&ndash;2023 · IEEE MeditCom 2023</span>
+            <h3>Unsupervised channel charting for localization</h3>
+            <p>Contributed to applying t-SNE and k-means to received-power vectors from 12 LoRa gateways, recovering the campus's spatial layout without location labels. Clustering improved by 25% on average going from 6 to 12 gateways.</p>
+            <ul class="tags"><li>t-SNE</li><li>clustering</li><li>localization</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Experience & education ===================== -->
+    <section class="section" aria-labelledby="path-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-num">Experience</span>
+            <h2 id="path-title">Labs &amp; <em>education</em></h2>
+          </div>
+        </div>
+
+        <ol class="timeline">
+          <li class="reveal">
+            <time>2024&ndash;now</time>
+            <div>
+              <p><b>Attention Circuits Control Lab, Vanderbilt University</b></p>
+              <p class="tl-sub">Graduate Researcher · Advisor: Prof. Thilo Womelsdorf · Nashville, TN</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <time>2026&ndash;now</time>
+            <div>
+              <p><b>Ph.D. in Computer Science</b></p>
+              <p class="tl-sub">Vanderbilt University · Nashville, TN</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <time>2021&ndash;2024</time>
+            <div>
+              <p><b>Sharif Brain Center, Sharif University of Technology</b></p>
+              <p class="tl-sub">Graduate Researcher · Advisor: Prof. Ali Ghazizadeh · Tehran, Iran. M.S. thesis: an inductive wireless power-transfer system for chronic neural recording in freely moving birds.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <time>2021&ndash;2024</time>
+            <div>
+              <p><b>M.S. in Biomedical Engineering</b></p>
+              <p class="tl-sub">Sharif University of Technology · Tehran, Iran</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <time>2018&ndash;2021</time>
+            <div>
+              <p><b>Winiapp: Wireless Network-Based Intelligent Applications</b></p>
+              <p class="tl-sub">Undergraduate Researcher · Advisor: Dr. Mahdi Naderi Soorki · Ahvaz, Iran. Built LoRa sensor and gateway hardware, including a drone-mounted gateway; the work led to five peer-reviewed IEEE publications (2022&ndash;2024).</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <time>2016&ndash;2021</time>
+            <div>
+              <p><b>B.S. in Electrical Engineering</b></p>
+              <p class="tl-sub">Shahid Chamran University · Ahvaz, Iran</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== Teaching ===================== -->
+    <section class="section" aria-labelledby="teaching-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-num">Teaching</span>
+            <h2 id="teaching-title">Teaching <em>assistant</em></h2>
+          </div>
+          <p class="section-sub">Three graduate-level courses at two universities, in machine learning, cognitive science and quantitative methods.</p>
+        </div>
+
+        <ol class="timeline">
+          <li class="reveal">
+            <time>Spring 2025</time>
+            <div>
+              <p><b>Quantitative Methods</b></p>
+              <p class="tl-sub">Vanderbilt University · supervised by Prof. Ashley Watts</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <time>Fall 2024</time>
+            <div>
+              <p><b>Principles of Experimental Design</b></p>
+              <p class="tl-sub">Vanderbilt University · supervised by Prof. Sean Polyn</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <time>Fall 2023</time>
+            <div>
+              <p><b>Learning in Brain and Machine</b></p>
+              <p class="tl-sub">Sharif University of Technology · supervised by Prof. Reza Ebrahimpour</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== Skills ===================== -->
     <section class="section" aria-labelledby="tools-title">
       <div class="container">
         <div class="section-head reveal">
@@ -103,18 +246,38 @@
             <span class="section-num">Toolkit</span>
             <h2 id="tools-title">Methods <em>&amp; tools</em></h2>
           </div>
-          <p class="section-sub">The languages, methods and platforms I use most.</p>
         </div>
-        <!-- Replace each item with a real tool or method -->
-        <ul class="tags tags-lg reveal">
-          <li class="todo">Programming language</li>
-          <li class="todo">Framework or library</li>
-          <li class="todo">Statistical method</li>
-          <li class="todo">Machine-learning method</li>
-          <li class="todo">Data type or assay</li>
-          <li class="todo">Software or platform</li>
-          <li class="todo">Lab or field technique</li>
-        </ul>
+
+        <div class="skill-groups">
+          <div class="skill-group reveal">
+            <h3>Machine learning &amp; AI</h3>
+            <ul class="tags tags-lg">
+              <li>Deep learning</li><li>Sequence models (LSTM, GRU, Transformers)</li><li>Representation learning</li>
+              <li>Probabilistic graphical models</li><li>Reinforcement learning</li><li>Meta-learning</li>
+              <li>Unsupervised learning</li><li>Transfer learning</li><li>Knowledge distillation</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Statistics &amp; time series</h3>
+            <ul class="tags tags-lg">
+              <li>GLMs</li><li>Cross-validation</li><li>PCA, t-SNE, UMAP</li><li>Manifold learning</li>
+              <li>Signal processing</li><li>Model evaluation &amp; tuning</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Frameworks &amp; languages</h3>
+            <ul class="tags tags-lg">
+              <li>PyTorch</li><li>TensorFlow</li><li>scikit-learn</li><li>Hugging Face Transformers</li>
+              <li>NumPy</li><li>pandas</li><li>Python</li><li>MATLAB</li><li>C/C++</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Tools &amp; workflows</h3>
+            <ul class="tags tags-lg">
+              <li>Git</li><li>Linux</li><li>Reproducible research pipelines</li><li>HPC (SLURM)</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   </main>
