@@ -14,6 +14,8 @@ The only outside code is on the home page: d3-geo and topojson-client, plus worl
 - `style.css` holds the colors, fonts and layout. Change the variables at the top to restyle the site.
 - `script.js` runs the animations (starfield, astronaut visor, orbits, flight-log globe, rocket flight, scroll fades), the light/dark toggle, the mobile menu, the publication filters and the copy-email button.
 - `favicon.svg` is the browser-tab icon.
+- `og.png` is the 1200×630 preview image shown when the site is shared on LinkedIn, Slack or email. Each page's `<head>` also has its description and preview tags, and `index.html` has schema.org data that helps Google show your name, photo and profiles.
+- `sitemap.xml` and `robots.txt` help search engines find every page. Update `lastmod` in `sitemap.xml` when you change content.
 - `plane.png` is the paper-plane sketch, cut out with a transparent background, that flies Ahvaz → Tehran → Nashville in the flight log. The cities, dates and scroll timing are in `script.js` under "Flight log" (`CITIES`, `LEGS`, `ZOOM`); the side-panel text is in `index.html`.
 - `cv.pdf` is the CV behind every "CV" button. It is a copy of `CV_ML/Sajad_CV_2026-12-07.pdf` (2-page, December 2026) with the phone number removed.
 
