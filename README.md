@@ -5,14 +5,14 @@ The only outside code is on the home page: d3-geo and topojson-client, plus worl
 
 | Page | File |
 | --- | --- |
-| Home (astronaut intro, flight-log globe) | `index.html` |
+| Home (astronaut intro, flight-log globe, rocket-to-the-Moon lab log) | `index.html` |
 | Research | `research.html` |
 | Publications (with type filters) | `publications.html` |
 | News | `news.html` |
 | Contact | `contact.html` |
 
 - `style.css` holds the colors, fonts and layout. Change the variables at the top to restyle the site.
-- `script.js` runs the animations (starfield, astronaut visor, orbits, flight-log globe, scroll fades), the light/dark toggle, the mobile menu, the publication filters and the copy-email button.
+- `script.js` runs the animations (starfield, astronaut visor, orbits, flight-log globe, rocket flight, scroll fades), the light/dark toggle, the mobile menu, the publication filters and the copy-email button.
 - `favicon.svg` is the browser-tab icon.
 - `plane.png` is the paper-plane sketch, cut out with a transparent background, that flies Ahvaz → Tehran → Nashville in the flight log. The cities, dates and scroll timing are in `script.js` under "Flight log" (`CITIES`, `LEGS`, `ZOOM`); the side-panel text is in `index.html`.
 - `cv.pdf` is the CV behind every "CV" button. It is a copy of `CV_ML/Sajad_CV_2026-12-07.pdf` (2-page, December 2026) with the phone number removed.
@@ -29,6 +29,7 @@ If you mark something as unfinished with `class="todo"`, it shows a dotted amber
 - **CV:** replace `cv.pdf` with the new version. Remove your phone number first, since the file is public.
 - **Email:** `Sajad.Ahmadinabi@vanderbilt.edu` appears in `index.html` and `contact.html`.
 - **Links:** Google Scholar and GitHub are linked on the home and contact pages. Add LinkedIn or ORCID there if you want them.
+- **Rocket lab log:** edit the five `<li>` items in the mission log in `index.html` (one per lab). Each `data-at` value (0 to 0.985) sets how far along the flight that lab lights up.
 - **Publications:** copy an `<li class="pub">` block per paper and set `data-type` to `journal`, `conference`, `inprep` or `poster`. Add a one-line `<p class="pub-desc">` summary if useful.
 
 ## Preview
@@ -41,5 +42,5 @@ This folder is the GitHub repository `sajadahmadi14/sajadahmadi14.github.io`.
 GitHub Pages serves the `main` branch, so any change you push goes live at
 https://sajadahmadi14.github.io within a minute or two.
 
-When you change `style.css` or `script.js`, bump the `?v=19` number on the `<link>` and `<script>` tags in every page
-(for example to `?v=20`). Otherwise browsers may keep showing the old files for up to 10 minutes.
+When you change `style.css` or `script.js`, bump the `?v=20` number on the `<link>` and `<script>` tags in every page
+(for example to `?v=21`). Otherwise browsers may keep showing the old files for up to 10 minutes.

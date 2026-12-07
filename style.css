@@ -1053,7 +1053,7 @@ h2 em {
 }
 
 /* =========================================================
-   Scroll journey (home page flight log)
+   Rocket journey (home page)
    ========================================================= */
 .journey {
   /* Always a night sky, even in light mode */
@@ -1085,6 +1085,46 @@ h2 em {
     radial-gradient(ellipse 40% 35% at 95% 70%, rgba(244, 114, 182, 0.07), transparent 70%),
     radial-gradient(ellipse 45% 40% at 25% 95%, rgba(103, 232, 249, 0.10), transparent 70%),
     #04050d;
+}
+
+.stars {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 130%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.shooting-star {
+  position: absolute;
+  width: 150px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95));
+  opacity: 0;
+  pointer-events: none;
+  animation: shoot 11s linear infinite;
+}
+.shooting-star.s1 { top: 14%; left: 6%; animation-delay: 2s; }
+.shooting-star.s2 { top: 40%; left: 38%; animation-delay: 7.5s; }
+@keyframes shoot {
+  0% { opacity: 0; transform: translate(0, 0) rotate(18deg); }
+  1.5% { opacity: 1; }
+  7% { opacity: 0; transform: translate(460px, 150px) rotate(18deg); }
+  100% { opacity: 0; transform: translate(460px, 150px) rotate(18deg); }
+}
+
+.journey-scene {
+  /* Sits to the right of the text column */
+  --scene-left: calc(max(0px, (100vw - 1140px) / 2) + 410px);
+  position: absolute;
+  top: 88px;                      /* clear the floating menu bar */
+  left: var(--scene-left);
+  width: calc(100% - var(--scene-left));
+  height: calc(100% - 88px);
+  overflow: visible;
 }
 
 .journey-ui {
@@ -1164,6 +1204,61 @@ h2 em {
   50% { transform: translateY(4px); }
 }
 
+/* Illustration parts */
+.marker circle {
+  fill: #0b1020;
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 2;
+  transition: fill 0.4s, stroke 0.4s;
+}
+.marker.passed circle { fill: #67e8f9; stroke: #67e8f9; }
+.marker text {
+  font: 500 14px var(--mono);
+  fill: rgba(255, 255, 255, 0.45);
+  transition: fill 0.4s;
+}
+.marker.passed text { fill: #67e8f9; }
+
+#rocket .flame-wrap {
+  opacity: 0;
+  transform: scaleY(0.3);
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transition: opacity 0.3s, transform 0.3s;
+}
+.journey.flying #rocket .flame-wrap { opacity: 1; transform: scaleY(1); }
+#flame {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: flicker 0.12s ease-in-out infinite alternate;
+}
+@keyframes flicker {
+  from { transform: scale(0.94, 0.86); }
+  to { transform: scale(1.04, 1.12); }
+}
+
+.flag {
+  transform: scaleY(0);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.5s var(--ease) 0.15s;
+}
+.journey.landed .flag { transform: scaleY(1); }
+
+.touchdown {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.journey.landed .touchdown { animation: ring 1.4s var(--ease) forwards; }
+@keyframes ring {
+  0% { opacity: 0.9; transform: scale(0.3); }
+  100% { opacity: 0; transform: scale(5); }
+}
+
+.moon-glow { opacity: 0.7; transition: opacity 0.8s; }
+.journey.landed .moon-glow { opacity: 1; }
+
 /* ---------- Flight log: paper plane over a 3D globe (home page) ---------- */
 .journey.flight { height: 400vh; }
 
@@ -1234,6 +1329,8 @@ h2 em {
   h2 em,
   .body-sat .sat,
   .scroll-cue span,
+  .shooting-star,
+  #flame,
   .journey-hint svg { animation: none; }
 }
 
@@ -1262,6 +1359,7 @@ h2 em {
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
   }
+  .journey-scene { left: 0; top: auto; bottom: 0; width: 100%; height: 66%; }
 }
 
 @media (max-width: 760px) {
