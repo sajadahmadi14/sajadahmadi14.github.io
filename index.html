@@ -21,13 +21,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
   <!-- Map libraries for the flight-log globe (home page only) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3/dist/d3-array.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js" defer></script>
-  <script src="script.js?v=18" defer></script>
+  <script src="script.js?v=19" defer></script>
 </head>
 <body id="top">
   <div class="bg-grid" aria-hidden="true"></div>
@@ -77,15 +77,15 @@
           <h1 id="name" class="reveal" style="--d:1">Sajad<br>Ahmadinabi</h1>
 
           <p class="tagline reveal" style="--d:2">
-            Research at the intersection of
-            <em class="gradient-text">machine learning</em> and
-            <em class="gradient-text">neuroscience</em>.
+            <em class="gradient-text">Machine learning</em> under distribution shift,
+            for <em class="gradient-text">biological data</em>.
           </p>
 
           <p class="lead reveal" style="--d:3">
-            I develop machine learning methods for high-dimensional biological data, with applications in
-            neural data and genomics. In the Attention Circuits Control Lab, I use primate electrophysiology
-            and focused ultrasound to study how the thalamus supports learning and memory.
+            In Prof. Maizie Zhou's lab, I study when unlabelled data can name cell types measured on a
+            new platform, with theory and methods for label transfer in spatial genomics. In the Attention
+            Circuits Control Lab, I use focused ultrasound and primate electrophysiology to study how the
+            thalamus and cingulate cortex support learning and choice.
           </p>
 
           <div class="hero-cta reveal" style="--d:4">
@@ -254,158 +254,13 @@
             </li>
             <li data-at="0.84">
               <span class="ml-num">03</span>
-              <div><b><img class="ml-logo" src="logos/vanderbilt.png?v=2" alt="Vanderbilt University logo" width="28" height="28">Vanderbilt University, Nashville</b><p>Graduate researcher since 2024, Ph.D. in Computer Science since 2026.</p></div>
+              <div><b><img class="ml-logo" src="logos/vanderbilt.png?v=2" alt="Vanderbilt University logo" width="28" height="28">Vanderbilt University, Nashville</b><p>Graduate researcher since 2024; Ph.D. in Computer Science since 2026 with Prof. Maizie Zhou.</p></div>
             </li>
           </ol>
         </div>
 
         <p class="journey-hint">
           Scroll to take off
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-        </p>
-      </div>
-    </section>
-
-    <!-- ===================== Rocket journey ===================== -->
-    <!-- Scrolling through this section flies the rocket from Earth to the Moon.
-         Each mission-log item has data-at = how far along the flight it lights up (0 = launch, 0.985 = landing). -->
-    <section class="journey" id="journey" aria-labelledby="journey-title">
-      <div class="journey-sticky">
-        <canvas class="stars" aria-hidden="true"></canvas>
-        <span class="shooting-star s1" aria-hidden="true"></span>
-        <span class="shooting-star s2" aria-hidden="true"></span>
-
-        <svg class="art journey-scene" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-          <defs>
-            <radialGradient id="earth-fill" cx="35%" cy="22%" r="80%">
-              <stop offset="0" stop-color="#4f9dff"/>
-              <stop offset="0.45" stop-color="#1d4ed8"/>
-              <stop offset="1" stop-color="#0a1a4a"/>
-            </radialGradient>
-            <radialGradient id="earth-atmo" cx="50%" cy="50%" r="50%">
-              <stop offset="0.84" stop-color="#38bdf8" stop-opacity="0"/>
-              <stop offset="0.9" stop-color="#67e8f9" stop-opacity="0.4"/>
-              <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="moon-fill" cx="38%" cy="30%" r="75%">
-              <stop offset="0" stop-color="#f8fafc"/>
-              <stop offset="0.6" stop-color="#cbd5e1"/>
-              <stop offset="1" stop-color="#64748b"/>
-            </radialGradient>
-            <radialGradient id="moon-halo" cx="50%" cy="50%" r="50%">
-              <stop offset="0.5" stop-color="#e2e8f0" stop-opacity="0.2"/>
-              <stop offset="1" stop-color="#e2e8f0" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="trail-grad" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0" stop-color="#67e8f9"/>
-              <stop offset="0.55" stop-color="#a78bfa"/>
-              <stop offset="1" stop-color="#f472b6"/>
-            </linearGradient>
-            <linearGradient id="flame-grad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#fff7ae"/>
-              <stop offset="0.35" stop-color="#fbbf24"/>
-              <stop offset="0.75" stop-color="#f97316"/>
-              <stop offset="1" stop-color="#ef4444" stop-opacity="0"/>
-            </linearGradient>
-            <linearGradient id="body-grad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#cbd5e1"/>
-              <stop offset="0.45" stop-color="#ffffff"/>
-              <stop offset="1" stop-color="#94a3b8"/>
-            </linearGradient>
-            <clipPath id="earth-clip"><circle cx="180" cy="1080" r="260"/></clipPath>
-          </defs>
-
-          <!-- Earth -->
-          <circle cx="180" cy="1080" r="310" fill="url(#earth-atmo)"/>
-          <circle cx="180" cy="1080" r="260" fill="url(#earth-fill)"/>
-          <g clip-path="url(#earth-clip)" fill="#34d399" opacity="0.5">
-            <path d="M60 860 C 110 830 170 850 190 880 C 210 910 160 930 120 925 C 80 920 30 900 60 860 Z"/>
-            <path d="M262 852 C 302 846 342 872 352 906 C 332 930 292 925 272 900 C 256 880 246 862 262 852 Z"/>
-            <path d="M120 962 C 170 946 232 960 242 990 C 202 1010 142 1005 112 986 Z"/>
-          </g>
-
-          <!-- Moon -->
-          <circle class="moon-glow" cx="600" cy="250" r="160" fill="url(#moon-halo)"/>
-          <circle cx="600" cy="250" r="90" fill="url(#moon-fill)"/>
-          <g fill="#475569" opacity="0.28">
-            <circle cx="570" cy="225" r="16"/>
-            <circle cx="632" cy="282" r="22"/>
-            <circle cx="622" cy="204" r="9"/>
-            <circle cx="560" cy="292" r="10"/>
-            <circle cx="657" cy="236" r="7"/>
-          </g>
-
-          <!-- Flight path: dotted guide + glowing trail that grows as you scroll -->
-          <path id="flight-path" d="M 250 792 C 250 630 120 580 250 450 S 420 200 470 130 C 510 70 600 60 600 124"
-                fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>
-          <path id="flight-trail" d="M 250 792 C 250 630 120 580 250 450 S 420 200 470 130 C 510 70 600 60 600 124"
-                fill="none" stroke="url(#trail-grad)" stroke-width="3" stroke-linecap="round"/>
-          <g id="markers"></g>
-
-          <!-- Landing: ring + flag -->
-          <circle class="touchdown" cx="600" cy="160" r="12" fill="none" stroke="#67e8f9" stroke-width="2"/>
-          <g class="flag">
-            <line x1="646" y1="174" x2="646" y2="118" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M647 119 L 684 128 L 647 139 Z" fill="#67e8f9"/>
-          </g>
-
-          <!-- Rocket (drawn pointing up, centred on its body) -->
-          <g id="rocket" transform="translate(250 792)">
-            <g class="flame-wrap">
-              <path id="flame" d="M -9 34 Q -12 56 0 86 Q 12 56 9 34 Z" fill="url(#flame-grad)"/>
-              <path d="M -4.5 34 Q -6 48 0 62 Q 6 48 4.5 34 Z" fill="#fffbe6"/>
-            </g>
-            <path d="M -13 6 L -27 32 L -27 40 L -12 32 Z" fill="#ef4444"/>
-            <path d="M 13 6 L 27 32 L 27 40 L 12 32 Z" fill="#dc2626"/>
-            <path d="M -8 30 L 8 30 L 10 37 L -10 37 Z" fill="#475569"/>
-            <path d="M 0 -46 C 15 -32 16 -6 14 31 L -14 31 C -16 -6 -15 -32 0 -46 Z" fill="url(#body-grad)"/>
-            <path d="M 0 -46 C 8 -39 12 -31 13.5 -22 L -13.5 -22 C -12 -31 -8 -39 0 -46 Z" fill="#ef4444"/>
-            <rect x="-14.4" y="20" width="28.8" height="4" fill="#ef4444"/>
-            <rect x="-1.6" y="14" width="3.2" height="24" rx="1.2" fill="#b91c1c"/>
-            <circle cy="-4" r="7.5" fill="#94a3b8"/>
-            <circle cy="-4" r="5.5" fill="#1e3a8a"/>
-            <circle cx="-1.8" cy="-6" r="1.8" fill="#bfdbfe"/>
-          </g>
-        </svg>
-
-        <div class="container journey-ui">
-          <div class="journey-head">
-            <span class="section-num">Mission log</span>
-            <h2 id="journey-title">From Earth <em>to the Moon</em></h2>
-            <p class="journey-sub">My path so far, one stage at a time.</p>
-          </div>
-
-          <dl class="hud">
-            <div><dt>Distance to Moon</dt><dd data-distance>384,400 km</dd></div>
-            <div><dt>Mission</dt><dd data-progress>0%</dd></div>
-          </dl>
-
-          <ol class="mission-log">
-            <li data-at="0">
-              <span class="ml-num">00</span>
-              <div><b>Liftoff</b><p>B.S. in Electrical Engineering, Shahid Chamran University, Ahvaz (2016&ndash;2021). Built LoRa sensor and drone-mounted gateway hardware.</p></div>
-            </li>
-            <li data-at="0.27">
-              <span class="ml-num">01</span>
-              <div><b>Stage separation</b><p>M.S. in Biomedical Engineering, Sharif University of Technology (2021&ndash;2024). Thesis: wireless power transfer for neural recording in freely moving birds.</p></div>
-            </li>
-            <li data-at="0.52">
-              <span class="ml-num">02</span>
-              <div><b>Orbit</b><p>Joined the Attention Circuits Control Lab at Vanderbilt (2024) with Prof. Thilo Womelsdorf.</p></div>
-            </li>
-            <li data-at="0.76">
-              <span class="ml-num">03</span>
-              <div><b>Lunar approach</b><p>Ph.D. in Computer Science at Vanderbilt (2026&ndash;). Focused ultrasound and neural data; 1st place poster award, 2026.</p></div>
-            </li>
-            <li data-at="0.985">
-              <span class="ml-num">04</span>
-              <div><b>Touchdown</b><p>Next: new machine learning methods for high-dimensional biological data.</p></div>
-            </li>
-          </ol>
-        </div>
-
-        <p class="journey-hint">
-          Scroll to launch
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
         </p>
       </div>
@@ -435,7 +290,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
             </div>
             <h3>Publications</h3>
-            <p>Papers, preprints and code, filterable by type.</p>
+            <p>Papers, manuscripts and posters, filterable by type.</p>
             <span class="go">See papers <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
           <a class="card explore-card reveal" style="--d:2" href="news.html">

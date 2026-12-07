@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=18">
-  <script src="script.js?v=18" defer></script>
+  <link rel="stylesheet" href="style.css?v=19">
+  <script src="script.js?v=19" defer></script>
 </head>
 <body id="top">
   <div class="bg-grid" aria-hidden="true"></div>
@@ -60,7 +60,7 @@
         <span class="section-num reveal">02 / Publications</span>
         <h1 class="page-title reveal" style="--d:1">Selected <em>publications</em></h1>
         <p class="page-sub reveal" style="--d:2">
-          Papers, manuscripts and conference presentations.
+          Papers, manuscripts and posters.
           <a class="text-link" href="https://scholar.google.com/citations?user=2jcOZHIAAAAJ&amp;hl=en">Google Scholar profile <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </p>
       </div>
@@ -72,19 +72,59 @@
           <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
           <button class="filter" type="button" data-filter="journal" aria-pressed="false">Journal</button>
           <button class="filter" type="button" data-filter="conference" aria-pressed="false">Conference</button>
-          <button class="filter" type="button" data-filter="inprep" aria-pressed="false">In preparation</button>
+          <button class="filter" type="button" data-filter="inprep" aria-pressed="false">In progress</button>
+          <button class="filter" type="button" data-filter="poster" aria-pressed="false">Posters</button>
         </div>
 
-        <!-- Copy an <li class="pub"> block for each paper. Set data-type to journal, conference or inprep. -->
+        <!-- Copy an <li class="pub"> block for each paper. Set data-type to journal, conference, inprep or poster. -->
         <ol class="pubs">
           <li class="pub reveal" data-type="inprep">
-            <span class="pub-year">In prep.</span>
+            <span class="pub-year">2026</span>
+            <div>
+              <h3 class="pub-title">When Can Unlabelled Data Name the Classes? Label Transfer Across Spatial Genomics Platforms</h3>
+              <p class="pub-authors"><strong>S. Ahmadinabi</strong>, X. M. Zhou</p>
+              <p class="pub-desc">A theory of label transfer across platforms: robustness to foreign counts, when class names are identifiable from unlabelled data (at least <i>r</i>+2 classes under a rank-<i>r</i> shift), why class weights must be fit inside a platform model, and when labels are unavoidable. An EM estimator ranks best against 15 baselines on 1.45M cells.</p>
+              <div class="pub-meta">
+                <span class="venue">Will be submitted to ICML 2027</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub reveal" data-type="inprep">
+            <span class="pub-year">2026</span>
             <div>
               <h3 class="pub-title">Transcranial Ultrasound Neuromodulation of the Anterior Thalamic Nucleus and Mediodorsal Thalamus Reveals Causal Contributions for Set Shifting and Working Memory Updating in Nonhuman Primates</h3>
               <p class="pub-authors"><strong>S. Ahmadinabi*</strong>, A. Q. Dockum*, A. Neumann, M. A. Phipps, J. Kusunose, C. Caskey, T. Womelsdorf <span class="pub-note">*equal contribution</span></p>
+              <p class="pub-desc">Focused ultrasound in macaques shows causal roles of the anterior thalamic nucleus and mediodorsal thalamus in set shifting and working-memory updating.</p>
               <div class="pub-meta">
-                <span class="venue">Manuscript in preparation</span>
+                <span class="venue">Submitted to Nature Neuroscience</span>
                 <span class="badge">Co-first author</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub reveal" data-type="inprep">
+            <span class="pub-year">2026</span>
+            <div>
+              <h3 class="pub-title">Focused Ultrasound Modulation of Mediodorsal and Anterior Thalamic Nuclei During Sequence Learning</h3>
+              <p class="pub-authors"><strong>S. Ahmadinabi</strong>, A. Dockum, A. Neumann, A. Phipps, C. Caskey, T. Womelsdorf</p>
+              <p class="pub-desc">Block-randomized sonication in two macaques over 100+ sessions; anterior thalamus/anterior MD stimulation raised accuracy and reward efficiency and reduced distractor and perseverative errors (preliminary).</p>
+              <div class="pub-meta">
+                <span class="venue">Manuscript in preparation · Poster, SfN 2026, Washington, DC</span>
+                <a class="chip" href="https://doi.org/10.6084/m9.figshare.35098219">Poster</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub reveal" data-type="poster">
+            <span class="pub-year">2025</span>
+            <div>
+              <h3 class="pub-title">Anterior Cingulate Cortex Links Past and Current Choice Outcomes During Information Sampling</h3>
+              <p class="pub-authors"><strong>S. Ahmadinabi</strong>, C. Gerrity, R. Treuting, T. Womelsdorf</p>
+              <p class="pub-desc">Encoding models of macaque ACC activity during information sampling, relating neural coding of current choice outcomes to past outcomes.</p>
+              <div class="pub-meta">
+                <span class="venue">Poster, SfN 2025, San Diego, CA</span>
+                <a class="chip" href="https://doi.org/10.6084/m9.figshare.35245468">Poster</a>
               </div>
             </div>
           </li>
@@ -94,6 +134,7 @@
             <div>
               <h3 class="pub-title"><a href="https://doi.org/10.1109/TMC.2024.3468382">Catch Me If You Can: Deep Meta-RL for Search-and-Rescue using LoRa UAV Networks</a></h3>
               <p class="pub-authors">M. N. Soorki, H. Aghajari, <strong>S. Ahmadinabi</strong>, H. B. Babadegani, C. Chaccour, W. Saad</p>
+              <p class="pub-desc">UAV search-and-rescue as a POMDP with an LSTM policy and MAML meta-RL; search time fell from 141 to 50 slots with 57% less energy than deep RL.</p>
               <div class="pub-meta">
                 <span class="venue">IEEE Transactions on Mobile Computing, vol. 24, no. 2</span>
                 <a class="chip" href="https://doi.org/10.1109/TMC.2024.3468382">DOI</a>
@@ -106,9 +147,9 @@
             <div>
               <h3 class="pub-title"><a href="https://doi.org/10.1109/WiMob61911.2024.10770516">A Probabilistic Graphical Model for Social IoT-based Indoor Air Quality Monitoring in Smart Villages</a></h3>
               <p class="pub-authors"><strong>S. Ahmadinabi</strong>, M. N. Soorki, H. Aghajari, A. Jafari, S. Ranjbaran</p>
+              <p class="pub-desc">LoRa sensor network in rural Khuzestan with k-means and online Markov models of indoor air-quality states.</p>
               <div class="pub-meta">
                 <span class="venue">IEEE WiMob 2024</span>
-                <span class="badge">First author</span>
                 <a class="chip" href="https://doi.org/10.1109/WiMob61911.2024.10770516">DOI</a>
               </div>
             </div>
@@ -119,6 +160,7 @@
             <div>
               <h3 class="pub-title"><a href="https://doi.org/10.1109/MeditCom58224.2023.10266632">Multi-Point Channel Charting for Long Range Wireless Networks: An Experimental Study</a></h3>
               <p class="pub-authors">H. Aghajari, M. N. Soorki, <strong>S. Ahmadinabi</strong>, A. Rezazadeh, S. Ranjbaran, M. Nitti</p>
+              <p class="pub-desc">t-SNE on received power from 12 LoRa gateways recovers the campus layout without location labels.</p>
               <div class="pub-meta">
                 <span class="venue">IEEE MeditCom 2023</span>
                 <a class="chip" href="https://doi.org/10.1109/MeditCom58224.2023.10266632">DOI</a>
@@ -131,6 +173,7 @@
             <div>
               <h3 class="pub-title"><a href="https://doi.org/10.1109/ICEE59167.2023.10334776">Manifold Learning-Assisted Physical Layer Key Generation for LoRaWAN: An Experimental Study</a></h3>
               <p class="pub-authors">H. Aghajari, H. B. Babadegani, M. N. Soorki, <strong>S. Ahmadinabi</strong>, S. M. Ahmadi</p>
+              <p class="pub-desc">LLE and LTSA compress LoRa signal strength into shared keys; an attacker 50 cm away still disagrees on 20% of bits.</p>
               <div class="pub-meta">
                 <span class="venue">IEEE ICEE 2023</span>
                 <a class="chip" href="https://doi.org/10.1109/ICEE59167.2023.10334776">DOI</a>
@@ -143,6 +186,7 @@
             <div>
               <h3 class="pub-title"><a href="https://doi.org/10.1109/ICEE55646.2022.9827258">An Empirical Performance Analysis and Channel Modeling of UAV-Assisted LoRa Networks</a></h3>
               <p class="pub-authors">H. Aghajari, <strong>S. Ahmadinabi</strong>, H. B. Babadegani, M. N. Soorki</p>
+              <p class="pub-desc">Field measurements and channel models for LoRa links relayed through a drone-mounted gateway.</p>
               <div class="pub-meta">
                 <span class="venue">IEEE ICEE 2022</span>
                 <a class="chip" href="https://doi.org/10.1109/ICEE55646.2022.9827258">DOI</a>
@@ -153,55 +197,6 @@
       </div>
     </section>
 
-    <!-- ===================== Presentations ===================== -->
-    <section class="section" aria-labelledby="talks-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-num">Conference presentations</span>
-            <h2 id="talks-title">Talks <em>&amp; posters</em></h2>
-          </div>
-        </div>
-
-        <ol class="pubs">
-          <li class="pub reveal">
-            <span class="pub-year">2026</span>
-            <div>
-              <h3 class="pub-title">Focused Ultrasound Modulation of Mediodorsal and Anterior Thalamic Nuclei During Sequence Learning</h3>
-              <p class="pub-authors"><strong>S. Ahmadinabi</strong>, A. Dockum, A. Neumann, A. Phipps, C. Caskey, T. Womelsdorf</p>
-              <div class="pub-meta">
-                <span class="venue">Society for Neuroscience (SfN), Washington, DC · Poster</span>
-              </div>
-            </div>
-          </li>
-
-          <li class="pub reveal">
-            <span class="pub-year">2026</span>
-            <div>
-              <h3 class="pub-title">Transcranial Ultrasound Neuromodulation of the Anterior Thalamic Nucleus and Mediodorsal Thalamus</h3>
-              <p class="pub-authors"><strong>S. Ahmadinabi*</strong>, A. Q. Dockum*, A. Neumann, M. A. Phipps, J. Kusunose, C. Caskey, T. Womelsdorf <span class="pub-note">*equal contribution</span></p>
-              <div class="pub-meta">
-                <span class="venue">IEEE International Ultrasonics Symposium (IUS) · Spotlight talk</span>
-                <span class="venue">Gordon Research Seminar &amp; Conference: In Vivo Ultrasound Imaging · Poster &amp; talk</span>
-                <span class="badge">1st place poster award</span>
-                <span class="venue">Focused Ultrasound Neuromodulation Conference · Poster</span>
-              </div>
-            </div>
-          </li>
-
-          <li class="pub reveal">
-            <span class="pub-year">2025</span>
-            <div>
-              <h3 class="pub-title">Anterior Cingulate Cortex Links Past and Current Choice Outcomes During Information Sampling</h3>
-              <p class="pub-authors"><strong>S. Ahmadinabi</strong>, C. Gerrity, R. Treuting, T. Womelsdorf</p>
-              <div class="pub-meta">
-                <span class="venue">Society for Neuroscience (SfN), San Diego, CA · Poster</span>
-              </div>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">

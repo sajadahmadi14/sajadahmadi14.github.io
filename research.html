@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=18">
-  <script src="script.js?v=18" defer></script>
+  <link rel="stylesheet" href="style.css?v=19">
+  <script src="script.js?v=19" defer></script>
 </head>
 <body id="top">
   <div class="bg-grid" aria-hidden="true"></div>
@@ -60,9 +60,9 @@
         <span class="section-num reveal">01 / Research</span>
         <h1 class="page-title reveal" style="--d:1">What I <em>work on</em></h1>
         <p class="page-sub reveal" style="--d:2">
-          I develop machine learning methods for high-dimensional biological data, and apply them to neural
-          recordings and genomics. In the lab, I study how cortical and thalamic circuits support learning,
-          memory and flexible choice.
+          I work on machine learning under distribution shift, with theory and methods for transferring labels
+          across measurement platforms in spatial genomics. In the lab, I use focused ultrasound and
+          electrophysiology to study how thalamic and cortical circuits support learning and choice.
         </p>
       </div>
     </header>
@@ -75,9 +75,9 @@
             <div class="card-icon">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
             </div>
-            <h3>Machine learning for biological data</h3>
-            <p>Methods for high-dimensional biological data, built on sequence models, representation learning and probabilistic modeling, with applications in genomics and neural data.</p>
-            <ul class="tags"><li>sequence models</li><li>representation learning</li><li>probabilistic models</li></ul>
+            <h3>Learning under distribution shift</h3>
+            <p>When a labelled reference and an unlabelled target come from different measurement platforms, which conclusions can the unlabelled data support? I study identifiability, robustness and label-efficient model selection, with spatial genomics as the main application.</p>
+            <ul class="tags"><li>label shift</li><li>identifiability</li><li>EM</li><li>spatial genomics</li></ul>
           </article>
 
           <article class="card reveal" style="--d:1">
@@ -85,7 +85,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
             </div>
             <h3>Neural data analysis</h3>
-            <p>Analyzing multi-session electrophysiology from macaque anterior cingulate cortex and striatum with encoding models, decoding, and trial-history analyses of choice behavior.</p>
+            <p>Multi-session electrophysiology from macaque anterior cingulate cortex and striatum: time-resolved GLM encoding models, coefficient-of-partial-determination analyses, trial-history models of choice, and CNN decoders of trial outcomes.</p>
             <ul class="tags"><li>electrophysiology</li><li>encoding &amp; decoding</li><li>choice behavior</li></ul>
           </article>
 
@@ -94,8 +94,8 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
             </div>
             <h3>Focused ultrasound neuromodulation</h3>
-            <p>Using transcranial focused ultrasound to causally test the roles of the anterior and mediodorsal thalamus in set shifting, working-memory updating and sequence learning in nonhuman primates.</p>
-            <ul class="tags"><li>transcranial ultrasound</li><li>thalamus</li><li>working memory</li></ul>
+            <p>Transcranial focused ultrasound in nonhuman primates to causally test the anterior and mediodorsal thalamus in set shifting, working-memory updating and multi-step sequence learning.</p>
+            <ul class="tags"><li>transcranial ultrasound</li><li>thalamus</li><li>sequence learning</li></ul>
           </article>
         </div>
       </div>
@@ -106,10 +106,76 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-num">Selected projects</span>
-            <h2 id="projects-title">Things I've <em>built</em></h2>
+            <span class="section-num">Projects</span>
+            <h2 id="projects-title">Current <em>work</em></h2>
           </div>
           <a class="text-link" href="https://github.com/sajadahmadi14">Code on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+
+        <div class="cards cards-2">
+          <article class="card reveal">
+            <span class="card-meta">2026&ndash;now · Zhou Lab · will be submitted to ICML 2027</span>
+            <h3>When can unlabelled data name the classes?</h3>
+            <p>Cell types are assigned on new spatial platforms (MERFISH, Xenium) by transferring labels from a single-cell reference. The shift between platforms combines four effects at once: gene-wise detection efficiency, type-specific change, contamination from neighbouring cells, and label shift with many absent types.</p>
+            <ul class="bullets">
+              <li>Plain likelihood transfer has no uniform positive breakdown point, and deeper sequencing can make it worse; a floor shaped like the tissue mean restores one.</li>
+              <li>Under a rank-<i>r</i> type-specific shift, class names are identifiable from unlabelled data if and only if at least <i>r</i>+2 classes are present.</li>
+              <li>Class weights must be estimated inside a model of the platform; label-shift correction with fixed reference components converges to a predictable wrong answer.</li>
+              <li>Label-free model choice fails exactly when names are not identifiable; labels placed where two models disagree give rate-optimal regret <i>D</i>/&radic;<i>n</i> instead of &radic;(<i>D</i>/<i>n</i>).</li>
+              <li>A simple EM estimator has the best mean rank against 15 baselines (TACCO, RCTD, scANVI, Seurat, CellTypist, Tangram and others) on four benchmarks with 1.45M cells, in minutes on a CPU.</li>
+            </ul>
+            <ul class="tags"><li>distribution shift</li><li>learning theory</li><li>EM</li><li>spatial transcriptomics</li></ul>
+          </article>
+
+          <article class="card reveal" style="--d:1">
+            <span class="card-meta">2025&ndash;now · ACC Lab · SfN 2026 poster</span>
+            <h3>Focused ultrasound of the thalamus during sequence learning</h3>
+            <p>I designed and ran a block-randomized transcranial focused ultrasound study in two rhesus macaques over 100+ sessions, comparing sonication of the anterior thalamus with anterior mediodorsal (MD) thalamus, posterior MD, and a control condition during a multi-step sequence learning task.</p>
+            <ul class="bullets">
+              <li>Built the behavioral pipeline: accuracy, cost per reward, error-type decomposition, state-level search time, and within-block learning curves.</li>
+              <li>Preliminary result: anterior thalamus/anterior MD stimulation raised accuracy and reward efficiency and reduced distractor and perseverative errors.</li>
+            </ul>
+            <ul class="tags"><li>experimental design</li><li>nonhuman primates</li><li>behavioral modeling</li></ul>
+            <a class="text-link" href="https://doi.org/10.6084/m9.figshare.35098219">View poster <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-meta">2024&ndash;now · ACC Lab · SfN 2025 poster</span>
+            <h3>Encoding and decoding models for multi-channel electrophysiology</h3>
+            <p>How do past and current choice outcomes shape activity in macaque anterior cingulate cortex and striatum during information sampling?</p>
+            <ul class="bullets">
+              <li>Time-resolved GLM encoding models with coefficient-of-partial-determination analyses of outcome and trial-history coding.</li>
+              <li>CNN decoders that predict trial outcomes from multi-channel recordings, with early stopping and held-out test evaluation.</li>
+            </ul>
+            <ul class="tags"><li>GLMs</li><li>CNN decoding</li><li>ACC &amp; striatum</li></ul>
+            <a class="text-link" href="https://doi.org/10.6084/m9.figshare.35245468">View poster <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </article>
+
+          <article class="card reveal" style="--d:1">
+            <span class="card-meta">2026&ndash;now · ongoing</span>
+            <h3>A verified return supervisor for search-and-rescue drones</h3>
+            <p>A search drone must stop in time to fly home. A fixed battery threshold ignores distance and wind, so it either wastes search time or loses the drone.</p>
+            <ul class="bullets">
+              <li>The drone is a synchronous composition of reactive components; the supervisor allows another search step only if a worst-case return is still possible after it.</li>
+              <li>The energy model depends on airspeed and wind, with stated bounds on wind, power-model error and sensor error.</li>
+              <li>An inductive invariant is proved by hand and checked exhaustively on a 36-million-state abstraction that covers any search policy within a speed limit.</li>
+              <li>In 40,000 simulated missions and adversarial stress tests, no drone was lost, and it searched 55&ndash;96% more area than the best equally safe fixed threshold.</li>
+            </ul>
+            <ul class="tags"><li>formal verification</li><li>hybrid systems</li><li>safety</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Earlier work ===================== -->
+    <section class="section" aria-labelledby="earlier-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-num">Earlier work</span>
+            <h2 id="earlier-title">Machine learning for <em>wireless sensing</em></h2>
+          </div>
+          <a class="text-link" href="publications.html">Papers <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
 
         <div class="cards cards-2">
@@ -123,21 +189,21 @@
           <article class="card reveal" style="--d:1">
             <span class="card-meta">2021&ndash;2024 · IEEE TMC 2025</span>
             <h3>Deep meta-reinforcement learning under partial observability</h3>
-            <p>Contributed to a UAV search-and-rescue framework modeled as a POMDP, with an LSTM policy trained by policy gradient and extended with MAML meta-RL. In field tests, meta-RL cut search time slots from 141 to 50 and used 57% less UAV energy than deep RL.</p>
+            <p>UAV search-and-rescue modeled as a POMDP, with an LSTM policy trained by policy gradient and extended with MAML meta-RL for new environments. In field tests, meta-RL cut search time from 141 to 50 slots and used 57% and 23% less UAV energy than deep RL and actor-critic policies.</p>
             <ul class="tags"><li>meta-RL</li><li>LSTM</li><li>POMDP</li></ul>
           </article>
 
           <article class="card reveal">
             <span class="card-meta">2022&ndash;2023 · IEEE ICEE 2023</span>
             <h3>Manifold learning for physical-layer key generation</h3>
-            <p>Contributed to a key-generation scheme that reduces LoRa signal-strength measurements with manifold learning (LLE, LTSA), then applies error-correction coding and hashing. An attacker node 50&nbsp;cm away still had a 20% bit disagreement rate with the legitimate key.</p>
+            <p>LoRa signal-strength measurements reduced with manifold learning (LLE, LTSA), then error-correction coding and hashing. In campus experiments over line-of-sight, non-line-of-sight and tree-covered links, an attacker node 50&nbsp;cm away still had a 20% bit disagreement rate with the legitimate key.</p>
             <ul class="tags"><li>manifold learning</li><li>security</li><li>LoRa</li></ul>
           </article>
 
           <article class="card reveal" style="--d:1">
             <span class="card-meta">2021&ndash;2023 · IEEE MeditCom 2023</span>
             <h3>Unsupervised channel charting for localization</h3>
-            <p>Contributed to applying t-SNE and k-means to received-power vectors from 12 LoRa gateways, recovering the campus's spatial layout without location labels. Clustering improved by 25% on average going from 6 to 12 gateways.</p>
+            <p>t-SNE and k-means on received-power vectors from 12 LoRa gateways recovered the campus's spatial layout without location labels. Clustering improved by 25% on average going from 6 to 12 gateways.</p>
             <ul class="tags"><li>t-SNE</li><li>clustering</li><li>localization</li></ul>
           </article>
         </div>
@@ -156,10 +222,10 @@
 
         <ol class="timeline">
           <li class="reveal">
-            <time>2024&ndash;now</time>
+            <time>2026&ndash;now</time>
             <div>
-              <p><b>Attention Circuits Control Lab, Vanderbilt University</b></p>
-              <p class="tl-sub">Graduate Researcher · Advisor: Prof. Thilo Womelsdorf · Nashville, TN</p>
+              <p><b>Zhou Lab, Vanderbilt University</b></p>
+              <p class="tl-sub">Ph.D. Researcher, Computer Science · Advisor: Prof. Maizie Zhou · Nashville, TN. Theory and methods for label transfer under distribution shift in spatial genomics.</p>
             </div>
           </li>
           <li class="reveal">
@@ -170,10 +236,24 @@
             </div>
           </li>
           <li class="reveal">
+            <time>2024&ndash;now</time>
+            <div>
+              <p><b>Attention Circuits Control Lab, Vanderbilt University</b></p>
+              <p class="tl-sub">Graduate Researcher · Advisor: Prof. Thilo Womelsdorf · Nashville, TN. Focused ultrasound of the thalamus in set shifting, working memory and sequence learning; encoding and decoding models of ACC and striatal activity.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <time>2021&ndash;2024</time>
+            <div>
+              <p><b>IPM Birds Lab, Institute for Research in Fundamental Sciences (IPM)</b></p>
+              <p class="tl-sub">Graduate Researcher · Advisor: Prof. Ali Ghazizadeh · Tehran, Iran. M.S. thesis: a wireless inductive power-transfer system for chronic electrophysiological recording in freely moving zebra finches, with a custom transmitter&ndash;receiver coil design that delivers stable power without tethers or disrupting natural behavior.</p>
+            </div>
+          </li>
+          <li class="reveal">
             <time>2021&ndash;2024</time>
             <div>
               <p><b>Sharif Brain Center, Sharif University of Technology</b></p>
-              <p class="tl-sub">Graduate Researcher · Advisor: Prof. Ali Ghazizadeh · Tehran, Iran. M.S. thesis: an inductive wireless power-transfer system for chronic neural recording in freely moving birds.</p>
+              <p class="tl-sub">Graduate Researcher · Advisor: Prof. Ali Ghazizadeh · Tehran, Iran. Signal processing and analysis of neural recordings for brain&ndash;computer interface and neural engineering projects.</p>
             </div>
           </li>
           <li class="reveal">
@@ -187,7 +267,7 @@
             <time>2018&ndash;2021</time>
             <div>
               <p><b>Winiapp: Wireless Network-Based Intelligent Applications</b></p>
-              <p class="tl-sub">Undergraduate Researcher · Advisor: Dr. Mahdi Naderi Soorki · Ahvaz, Iran. Built LoRa sensor and gateway hardware, including a drone-mounted gateway; the work led to five peer-reviewed IEEE publications (2022&ndash;2024).</p>
+              <p class="tl-sub">Undergraduate Researcher · Advisor: Dr. Mahdi Naderi Soorki · Ahvaz, Iran. Built LoRa sensor and gateway hardware, including a drone-mounted gateway used across the lab's field experiments; the work led to five peer-reviewed IEEE papers (2022&ndash;2024).</p>
             </div>
           </li>
           <li class="reveal">
@@ -238,6 +318,32 @@
       </div>
     </section>
 
+    <!-- ===================== Service ===================== -->
+    <section class="section" aria-labelledby="service-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-num">Service</span>
+            <h2 id="service-title">Peer <em>review</em></h2>
+          </div>
+        </div>
+        <ol class="timeline">
+          <li class="reveal">
+            <time>Reviewer</time>
+            <div>
+              <p><b>RECOMB</b> · Research in Computational Molecular Biology</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <time>Reviewer</time>
+            <div>
+              <p><b>IEEE Transactions on Mobile Computing</b></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <!-- ===================== Skills ===================== -->
     <section class="section" aria-labelledby="tools-title">
       <div class="container">
@@ -250,31 +356,31 @@
 
         <div class="skill-groups">
           <div class="skill-group reveal">
-            <h3>Machine learning &amp; AI</h3>
+            <h3>Machine learning</h3>
             <ul class="tags tags-lg">
-              <li>Deep learning</li><li>Sequence models (LSTM, GRU, Transformers)</li><li>Representation learning</li>
-              <li>Probabilistic graphical models</li><li>Reinforcement learning</li><li>Meta-learning</li>
-              <li>Unsupervised learning</li><li>Transfer learning</li><li>Knowledge distillation</li>
+              <li>Distribution shift &amp; domain adaptation</li><li>Probabilistic models &amp; EM</li>
+              <li>Deep learning (CNNs, LSTMs, Transformers)</li><li>Reinforcement &amp; meta-learning</li>
+              <li>Representation learning</li><li>Transfer learning &amp; distillation</li>
             </ul>
           </div>
           <div class="skill-group reveal">
-            <h3>Statistics &amp; time series</h3>
+            <h3>Statistics &amp; data</h3>
             <ul class="tags tags-lg">
-              <li>GLMs</li><li>Cross-validation</li><li>PCA, t-SNE, UMAP</li><li>Manifold learning</li>
-              <li>Signal processing</li><li>Model evaluation &amp; tuning</li>
+              <li>GLMs</li><li>Cross-validation</li><li>PCA, t-SNE, UMAP</li><li>Manifold learning</li><li>Signal processing</li>
+              <li>Single-cell &amp; spatial transcriptomics</li><li>Multi-channel electrophysiology</li>
             </ul>
           </div>
           <div class="skill-group reveal">
-            <h3>Frameworks &amp; languages</h3>
+            <h3>Languages &amp; frameworks</h3>
             <ul class="tags tags-lg">
-              <li>PyTorch</li><li>TensorFlow</li><li>scikit-learn</li><li>Hugging Face Transformers</li>
-              <li>NumPy</li><li>pandas</li><li>Python</li><li>MATLAB</li><li>C/C++</li>
+              <li>Python</li><li>PyTorch</li><li>scikit-learn</li><li>Hugging Face Transformers</li>
+              <li>NumPy</li><li>pandas</li><li>MATLAB</li><li>C/C++</li>
             </ul>
           </div>
           <div class="skill-group reveal">
-            <h3>Tools &amp; workflows</h3>
+            <h3>Verification &amp; tools</h3>
             <ul class="tags tags-lg">
-              <li>Git</li><li>Linux</li><li>Reproducible research pipelines</li><li>HPC (SLURM)</li>
+              <li>Inductive invariants</li><li>Exhaustive model checking</li><li>Git</li><li>Linux</li><li>HPC clusters (SLURM)</li>
             </ul>
           </div>
         </div>
