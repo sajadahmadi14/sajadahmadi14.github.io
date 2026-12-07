@@ -29,7 +29,7 @@ If you mark something as unfinished with `class="todo"`, it shows a dotted amber
 - **CV:** replace `cv.pdf` with the new version. Remove your phone number first, since the file is public.
 - **Email:** `Sajad.Ahmadinabi@vanderbilt.edu` appears in `index.html` and `contact.html`.
 - **Links:** Google Scholar and GitHub are linked on the home and contact pages. Add LinkedIn or ORCID there if you want them.
-- **Rocket lab log:** edit the five `<li>` items in the mission log in `index.html` (one per lab). Each `data-at` value (0 to 0.985) sets how far along the flight that lab lights up.
+- **Rocket lab log:** edit the six `<li>` items in the mission log in `index.html` (one per lab; the last, Touchdown, is the open next position). Each `data-at` value (0 to 0.985) sets how far along the flight that lab lights up.
 - **Publications:** copy an `<li class="pub">` block per paper and set `data-type` to `journal`, `conference`, `inprep` or `poster`. Add a one-line `<p class="pub-desc">` summary if useful.
 
 ## Preview
