@@ -17,7 +17,7 @@
     const TAU = Math.PI * 2;
     const PHI = (-14 * Math.PI) / 180;            // tilt of the orbit plane
     const cosP = Math.cos(PHI), sinP = Math.sin(PHI);
-    const TINTS = ['', '103, 232, 249', '196, 181, 253', '244, 114, 182'];
+    const TINTS = ['', '207, 174, 112', '255, 240, 214', '227, 201, 147'];
     // Pressing on these does nothing special (so text stays selectable and links clickable)
     const NOT_SKY = 'a, button, input, textarea, select, label, p, h1, h2, h3, h4, li, dt, dd, time, pre, code, .card, .pub, .info-card, .contact-card, .filters, .nav, .journey';
 
@@ -431,9 +431,9 @@
 
       // atmosphere glow + ocean
       const glow = ctx.createRadialGradient(cx, cy, r * 0.92, cx, cy, r * 1.2);
-      glow.addColorStop(0, 'rgba(103, 232, 249, 0)');
-      glow.addColorStop(0.35, 'rgba(103, 232, 249, 0.22)');
-      glow.addColorStop(1, 'rgba(167, 139, 250, 0)');
+      glow.addColorStop(0, 'rgba(207, 174, 112, 0)');
+      glow.addColorStop(0.35, 'rgba(207, 174, 112, 0.22)');
+      glow.addColorStop(1, 'rgba(207, 174, 112, 0)');
       ctx.fillStyle = glow;
       ctx.beginPath(); ctx.arc(cx, cy, r * 1.2, 0, TAU); ctx.fill();
       const ocean = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.4, r * 0.1, cx, cy, r);
@@ -450,16 +450,16 @@
         ctx.beginPath(); path(fineGraticule); ctx.stroke();
       }
       if (land) {
-        ctx.fillStyle = 'rgba(103, 232, 249, 0.12)';
-        ctx.strokeStyle = 'rgba(103, 232, 249, 0.6)'; ctx.lineWidth = 0.9;
+        ctx.fillStyle = 'rgba(207, 174, 112, 0.12)';
+        ctx.strokeStyle = 'rgba(207, 174, 112, 0.6)'; ctx.lineWidth = 0.9;
         ctx.beginPath(); path(land); ctx.fill(); ctx.stroke();
       }
       if (borders) {
-        ctx.strokeStyle = `rgba(103, 232, 249, ${z > 3 ? 0.4 : 0.2})`; ctx.lineWidth = z > 3 ? 0.9 : 0.5;
+        ctx.strokeStyle = `rgba(207, 174, 112, ${z > 3 ? 0.4 : 0.2})`; ctx.lineWidth = z > 3 ? 0.9 : 0.5;
         ctx.beginPath(); path(borders); ctx.stroke();
       }
       if (states && z > 1.5) {
-        ctx.strokeStyle = `rgba(103, 232, 249, ${Math.min(0.35, (z - 1.5) * 0.06)})`; ctx.lineWidth = 0.8;
+        ctx.strokeStyle = `rgba(207, 174, 112, ${Math.min(0.35, (z - 1.5) * 0.06)})`; ctx.lineWidth = 0.8;
         ctx.beginPath(); path(states); ctx.stroke();
       }
 
@@ -483,8 +483,8 @@
       if (st.t > 0) flown.push([CITIES[LEGS[st.leg].from].coords, st.coords]);
       if (flown.length) {
         ctx.save();
-        ctx.shadowColor = 'rgba(244, 114, 182, 0.9)'; ctx.shadowBlur = 12;
-        ctx.strokeStyle = '#f9a8d4'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+        ctx.shadowColor = 'rgba(207, 174, 112, 0.9)'; ctx.shadowBlur = 12;
+        ctx.strokeStyle = '#e3c993'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
         ctx.beginPath(); path({ type: 'MultiLineString', coordinates: flown }); ctx.stroke();
         ctx.restore();
       }
@@ -502,10 +502,10 @@
         const crowded = CITIES.some((_, j) => j > i && near(j));
         const crowdedAbove = CITIES.some((_, j) => j < i && near(j));
         const pulse = reduceMotion ? 0.5 : (Math.sin(now / 500 + i) + 1) / 2;
-        ctx.strokeStyle = reached ? `rgba(244, 114, 182, ${0.25 + 0.35 * pulse})` : 'rgba(234, 240, 255, 0.3)';
+        ctx.strokeStyle = reached ? `rgba(207, 174, 112, ${0.25 + 0.35 * pulse})` : 'rgba(234, 240, 255, 0.3)';
         ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(x, y, 7 + pulse * 6, 0, TAU); ctx.stroke();
-        ctx.fillStyle = reached ? '#f472b6' : '#eaf0ff';
+        ctx.fillStyle = reached ? '#cfae70' : '#eaf0ff';
         ctx.beginPath(); ctx.arc(x, y, 4.5, 0, TAU); ctx.fill();
         // labels sit under the dot, so the plane (flying just above the route) never covers them
         const close = c.closeName && z > 25;             // zoomed right onto the campus
@@ -758,14 +758,113 @@
     reveals.forEach((el) => el.classList.add('in'));
   }
 
-  /* ---------- Spotlight that follows the cursor on cards ---------- */
-  document.querySelectorAll('.card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-    });
+  /* ---------- Headings decode letter by letter when they come into view ---------- */
+  const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&/<>';
+  const decode = (h) => {
+    const nodes = [];
+    const walk = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) if (walk.currentNode.textContent.trim()) nodes.push([walk.currentNode, walk.currentNode.textContent]);
+    const total = nodes.reduce((n, [, txt]) => n + txt.length, 0);
+    if (!h.hasAttribute('aria-label')) h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+    let frame = 0;
+    const id = setInterval(() => {
+      let done = frame / 2.2;
+      nodes.forEach(([node, txt]) => {
+        node.textContent = [...txt].map((ch, i) =>
+          /\s/.test(ch) || i < done ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0]).join('');
+        done -= txt.length;
+      });
+      if (++frame > total * 2.2) { clearInterval(id); nodes.forEach(([node, txt]) => { node.textContent = txt; }); }
+    }, 32);
+  };
+  const heads = document.querySelectorAll('h1, h2');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const ho = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { decode(entry.target); ho.unobserve(entry.target); }
+      });
+    }, { threshold: 0.6 });
+    heads.forEach((h) => ho.observe(h));
+  }
+
+  /* ---------- Departures board: split-flap letters + Nashville clock ---------- */
+  const FLAPS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const flaps = document.querySelectorAll('.flap');
+  flaps.forEach((el) => {
+    el.innerHTML = [...el.dataset.text].map((ch) => `<span class="ch">${ch}</span>`).join('');
   });
+  const flip = (el) => {
+    if (el.dataset.busy) return;
+    el.dataset.busy = '1';
+    const tiles = [...el.children], target = el.dataset.text;
+    let frame = 0;
+    const id = setInterval(() => {
+      tiles.forEach((tile, i) => {
+        tile.textContent = frame >= 6 + i * 2 ? target[i] : FLAPS[(Math.random() * FLAPS.length) | 0];
+      });
+      if (++frame > 6 + tiles.length * 2) { clearInterval(id); delete el.dataset.busy; }
+    }, 45);
+  };
+  const board = document.querySelector('.board');
+  if (board && !reduceMotion) {
+    if ('IntersectionObserver' in window) {
+      const bo = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) { flaps.forEach(flip); bo.disconnect(); }
+      }, { threshold: 0.4 });
+      bo.observe(board);
+    }
+    board.querySelectorAll('.board-row').forEach((row) => {
+      row.addEventListener('mouseenter', () => flip(row.querySelector('.flap')));
+    });
+  }
+  const clock = document.getElementById('board-time');
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+    const tick = () => { clock.textContent = fmt.format(new Date()); };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  /* ---------- Tagline: type out a rotating ending ---------- */
+  const rot = document.querySelector('.rotator');
+  if (rot && !reduceMotion) {
+    const words = rot.dataset.words.split('|');
+    let w = 0, txt = words[0], deleting = true;
+    const step = () => {
+      if (deleting) {
+        txt = txt.slice(0, -1);
+        rot.textContent = txt;
+        if (!txt) { deleting = false; w = (w + 1) % words.length; }
+        setTimeout(step, 35);
+      } else {
+        txt = words[w].slice(0, txt.length + 1);
+        rot.textContent = txt;
+        if (txt === words[w]) { deleting = true; setTimeout(step, 2600); } else setTimeout(step, 70);
+      }
+    };
+    setTimeout(step, 3200);
+  }
+
+  /* ---------- World clocks (Nashville, Tehran, Ahvaz) ---------- */
+  const wclocks = [...document.querySelectorAll('.wclock')].map((el) => ({
+    el,
+    time: el.querySelector('.wc-time'),
+    sky: el.querySelector('.wc-sky'),
+    fmt: new Intl.DateTimeFormat('en-GB', { timeZone: el.dataset.tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }),
+  }));
+  if (wclocks.length) {
+    const tickClocks = () => {
+      const now = new Date();
+      wclocks.forEach((c) => {
+        const [hh, mm, ss] = c.fmt.format(now).split(':');
+        c.time.innerHTML = `${hh}:${mm}<small>:${ss}</small>`;
+        const hr = +hh;
+        c.sky.textContent = hr >= 6 && hr < 18 ? '☀' : '☾';
+      });
+    };
+    tickClocks();
+    setInterval(tickClocks, 1000);
+  }
 
   /* ---------- Publication filters ---------- */
   const filterButtons = document.querySelectorAll('.filter');
