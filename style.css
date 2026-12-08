@@ -1329,13 +1329,13 @@ h2 {
   stroke-width: 2;
   transition: fill 0.4s, stroke 0.4s;
 }
-.marker.passed circle { fill: #67e8f9; stroke: #67e8f9; }
+.marker.passed circle { fill: #cfae70; stroke: #cfae70; }
 .marker text {
   font: 500 14px var(--mono);
   fill: rgba(255, 255, 255, 0.45);
   transition: fill 0.4s;
 }
-.marker.passed text { fill: #67e8f9; }
+.marker.passed text { fill: #cfae70; }
 
 #rocket .flame-wrap {
   opacity: 0;

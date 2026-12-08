@@ -766,15 +766,17 @@
     while (walk.nextNode()) if (walk.currentNode.textContent.trim()) nodes.push([walk.currentNode, walk.currentNode.textContent]);
     const total = nodes.reduce((n, [, txt]) => n + txt.length, 0);
     if (!h.hasAttribute('aria-label')) h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
-    let frame = 0;
+    // Time-based, so it ends on schedule even when the browser slows timers (background tabs)
+    const start = performance.now(), PER_CHAR = 70;
     const id = setInterval(() => {
-      let done = frame / 2.2;
+      const elapsed = performance.now() - start;
+      if (elapsed >= total * PER_CHAR) { clearInterval(id); nodes.forEach(([node, txt]) => { node.textContent = txt; }); return; }
+      let done = elapsed / PER_CHAR;
       nodes.forEach(([node, txt]) => {
         node.textContent = [...txt].map((ch, i) =>
           /\s/.test(ch) || i < done ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0]).join('');
         done -= txt.length;
       });
-      if (++frame > total * 2.2) { clearInterval(id); nodes.forEach(([node, txt]) => { node.textContent = txt; }); }
     }, 32);
   };
   const heads = document.querySelectorAll('h1, h2');
@@ -797,12 +799,13 @@
     if (el.dataset.busy) return;
     el.dataset.busy = '1';
     const tiles = [...el.children], target = el.dataset.text;
-    let frame = 0;
+    const start = performance.now();
     const id = setInterval(() => {
+      const frame = (performance.now() - start) / 45;
       tiles.forEach((tile, i) => {
         tile.textContent = frame >= 6 + i * 2 ? target[i] : FLAPS[(Math.random() * FLAPS.length) | 0];
       });
-      if (++frame > 6 + tiles.length * 2) { clearInterval(id); delete el.dataset.busy; }
+      if (frame > 6 + tiles.length * 2) { clearInterval(id); delete el.dataset.busy; }
     }, 45);
   };
   const board = document.querySelector('.board');
@@ -878,7 +881,7 @@
       });
       // Only papers carry a data-type; talks and posters stay visible
       document.querySelectorAll('.pub[data-type]').forEach((pub) => {
-        pub.hidden = !(type === 'all' || pub.dataset.type === type);
+        pub.hidden = !(type === 'all' || pub.dataset.type.split(' ').includes(type));
       });
     });
   });
