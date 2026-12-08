@@ -1,0 +1,77 @@
+/* Farsi (RTL) overrides for the /fa/ pages. Loaded after ../style.css. */
+
+:root {
+  --sans: "Vazirmatn", "IBM Plex Sans", -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --display: "Vazirmatn", "Unbounded", sans-serif;
+  --mono: "Vazirmatn", "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* Persian letters join, so letter-spacing breaks words apart */
+html[lang="fa"] * { letter-spacing: 0 !important; }
+html[lang="fa"] body { line-height: 1.85; }
+html[lang="fa"] h1, html[lang="fa"] h2, html[lang="fa"] h3 { line-height: 1.35; }
+
+/* Arrows point the reading direction */
+.mbtn-go:not(.mbtn-down) svg,
+.b-go svg { transform: scaleX(-1); }
+
+/* English titles and author lists keep their own direction */
+.pub-title, .pub-authors, .venue {
+  unicode-bidi: plaintext;
+  text-align: right;
+}
+
+/* Small "EN" switch next to the CV button */
+.lang-switch {
+  font: 600 0.78rem/1 var(--mono);
+  color: var(--muted, #9aa0b8);
+  padding: 0.45rem 0.55rem;
+  border: 1px dashed rgba(207, 174, 112, 0.45);
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+.lang-switch:hover { color: var(--accent-1); border-color: var(--accent-1); }
+
+/* Departures board: plain text instead of split-flap tiles */
+.board .flap { font-family: var(--display); font-weight: 800; }
+
+/* ---------- Mirror the left/right-positioned pieces of style.css ---------- */
+h1:not(#name)::after,
+#name .cursor-word::after { margin-left: 0; margin-right: 0.1em; }
+.caret { margin-left: 0; margin-right: 3px; }
+
+.tagline { padding: 16px 20px 0 0; border-left: 0; border-right: 2px solid var(--accent-1); }
+.tl-tag { left: auto; right: -2px; }
+
+.world-clocks { right: auto; left: 0; }
+.wclock + .wclock { border-left: 0; border-right: 1px dashed rgba(var(--node), 0.25); }
+.wc-time, #board-time { direction: ltr; unicode-bidi: isolate; }
+
+.journey-scene { left: 0; right: auto; }
+
+.board-row::before { left: auto; right: 0; }
+
+.qline::before { left: auto; right: 112px; }
+.qitem::before { left: auto; right: 106px; }
+.quest-thumb { right: auto; left: 0; }
+.quest-stamp { left: auto; right: 14px; }
+
+.timeline::before { left: auto; right: 141px; }
+.timeline li::after { left: auto; right: 136px; }
+
+@media (max-width: 760px) {
+  .qline::before { left: auto; right: 6px; }
+  .qitem { padding-left: 0; padding-right: 30px; }
+  .qitem::before { left: auto; right: 0; }
+  .timeline::before { left: auto; right: 5px; }
+  .timeline li { padding: 16px 32px 16px 0; }
+  .timeline li::after { left: auto; right: 0; }
+}
+
+/* Flight log: fade the globe out behind the (right-hand) text column */
+@media (min-width: 981px) {
+  .flight-canvas {
+    -webkit-mask-image: linear-gradient(270deg, transparent 0, transparent 22%, #000 48%);
+    mask-image: linear-gradient(270deg, transparent 0, transparent 22%, #000 48%);
+  }
+}

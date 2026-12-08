@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سجاد احمدی‌نبی · دانشجوی دکتری یادگیری ماشین</title>
+  <meta name="description" content="سجاد احمدی‌نبی، دانشجوی دکتری علوم کامپیوتر در دانشگاه وندربیلت: یادگیری ماشین برای داده‌های زیستی و عصبی.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="سجاد احمدی‌نبی · دانشجوی دکتری یادگیری ماشین">
+  <meta property="og:description" content="سجاد احمدی‌نبی، دانشجوی دکتری علوم کامپیوتر در دانشگاه وندربیلت: یادگیری ماشین برای داده‌های زیستی و عصبی.">
+  <meta property="og:url" content="https://sajadahmadi14.github.io/fa/">
+  <meta property="og:locale" content="fa_IR">
+  <meta name="theme-color" content="#05060f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sajad Ahmadinabi">
+  <meta property="og:image" content="https://sajadahmadi14.github.io/og.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try { var t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Unbounded:wght@700;800;900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=37">
+  <link rel="stylesheet" href="fa.css?v=1">
+  <!-- Map libraries for the flight-log globe (home page only) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script src="https://cdn.jsdelivr.net/npm/d3-array@3/dist/d3-array.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js" defer></script>
+  <script src="../script.js?v=38" defer></script>
+</head>
+<body id="top">
+  <canvas id="space" class="space-bg" aria-hidden="true"></canvas>
+
+  <!-- ===================== Navigation (same on every page) ===================== -->
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="منوی اصلی">
+      <a href="index.html" class="logo" aria-label="خانه">
+        <span class="logo-mark"><img src="../kid.jpg" alt="" width="34" height="34"></span>
+        <span class="logo-text">سجاد احمدی‌نبی</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html" aria-current="page">خانه</a>
+        <a href="research.html">پژوهش</a>
+        <a href="publications.html">مقالات</a>
+        <a href="side-quests.html" class="nav-quest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>ماموریت‌های فرعی</a>
+        <a href="news.html">اخبار</a>
+        <a href="contact.html">تماس</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="تغییر حالت روشن و تاریک">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="lang-switch" href="../index.html" lang="en" dir="ltr" aria-label="English version">EN</a>
+        <a class="btn btn-small" href="../cv.pdf">رزومه</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== Hero ===================== -->
+    <!-- Interactive space scene: click = shooting star, press and hold = warp speed -->
+    <section class="hero hero-space" aria-labelledby="name">
+
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow reveal">
+            دانشجوی دکتری علوم کامپیوتر&nbsp;·&nbsp;دانشگاه وندربیلت
+          </p>
+
+          <h1 id="name" class="reveal" style="--d:1">سجاد<br><span class="cursor-word">احمدی‌نبی</span></h1>
+
+          <p class="tagline reveal" style="--d:2">
+            <span class="tl-tag" aria-hidden="true">هدف</span>
+            یادگیری ماشین در شرایط تغییر توزیع داده،
+            برای <span class="rotator" data-words="داده‌های زیستی.|ژنومیک فضایی.|ثبت‌های عصبی.|سلول‌ها در پلتفرم‌های مختلف.">داده‌های زیستی.</span><span class="caret" aria-hidden="true"></span>
+          </p>
+
+          <p class="lead reveal" style="--d:3">
+            در آزمایشگاه پروفسور میزی ژو بررسی می‌کنم که داده‌های بدون برچسب چه زمانی می‌توانند نوع سلول‌هایی را
+            که با یک پلتفرم جدید اندازه‌گیری شده‌اند مشخص کنند؛ با نظریه و روش‌هایی برای انتقال برچسب در ژنومیک فضایی.
+            در آزمایشگاه Attention Circuits Control، با اولتراسوند متمرکز و الکتروفیزیولوژی در میمون‌ها
+            بررسی می‌کنم که تالاموس و قشر سینگولیت چگونه به یادگیری و تصمیم‌گیری کمک می‌کنند.
+          </p>
+
+          <div class="hero-cta reveal" style="--d:4">
+            <a class="mbtn mbtn-solid" href="research.html">
+              <span class="mbtn-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+              </span>
+              <span class="mbtn-text"><b>مشاهده پژوهش‌ها</b><small>پروژه‌ها و روش‌ها</small></span>
+              <span class="mbtn-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="mbtn" href="../cv.pdf">
+              <span class="mbtn-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 11v6M9 14l3 3 3-3"/></svg>
+              </span>
+              <span class="mbtn-text"><b>دانلود رزومه</b><small>PDF · نسخه انگلیسی</small></span>
+              <span class="mbtn-go mbtn-down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+            </a>
+          </div>
+
+
+          <ul class="socials reveal" style="--d:5" aria-label="پروفایل‌ها">
+            <li><a href="mailto:Sajad.Ahmadinabi@vanderbilt.edu">ایمیل</a></li>
+            <li><a href="https://scholar.google.com/citations?user=2jcOZHIAAAAJ&amp;hl=en">Google Scholar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+            <li><a href="https://github.com/sajadahmadi14">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          </ul>
+        </div>
+
+        <!-- World clocks: the three cities on the flight log (filled in by script.js) -->
+        <div class="world-clocks reveal" style="--d:1" aria-label="ساعت محلی">
+          <div class="wclock here" data-tz="America/Chicago">
+            <span class="wc-city"><i class="wc-dot" aria-hidden="true"></i>نشویل</span>
+            <span class="wc-time">--:--<small>:--</small></span>
+            <span class="wc-note"><span class="wc-sky" aria-hidden="true"></span>الان اینجام</span>
+          </div>
+          <div class="wclock" data-tz="Asia/Tehran">
+            <span class="wc-city">تهران</span>
+            <span class="wc-time">--:--<small>:--</small></span>
+            <span class="wc-note"><span class="wc-sky" aria-hidden="true"></span>خانواده‌ام</span>
+          </div>
+          <div class="wclock" data-tz="Asia/Tehran">
+            <span class="wc-city">اهواز</span>
+            <span class="wc-time">--:--<small>:--</small></span>
+            <span class="wc-note"><span class="wc-sky" aria-hidden="true"></span>زادگاهم</span>
+          </div>
+        </div>
+
+        <!-- You are the astronaut: scrolling down lifts the gold visor to show your face.
+             The three small worlds orbiting you link to the Research page.
+             data-a / data-b = orbit width / height, data-period = seconds per orbit, data-phase = start position (0-1). -->
+        <div class="orbit-wrap reveal" style="--d:2">
+          <div class="orbit-system" id="orbit-system">
+            <svg class="art orbit-rings orbit-back" viewBox="-300 -190 600 380" aria-hidden="true"><g id="rings-back"></g></svg>
+
+            <div class="astronaut" role="img" aria-label="سجاد احمدی‌نبی در لباس فضانورد">
+              <svg class="art" viewBox="0 0 320 372" aria-hidden="true">
+                <defs>
+                  <radialGradient id="astro-shell" cx="36%" cy="26%" r="80%">
+                    <stop offset="0" stop-color="#ffffff"/>
+                    <stop offset="0.55" stop-color="#e2e8f0"/>
+                    <stop offset="1" stop-color="#8b9ab0"/>
+                  </radialGradient>
+                  <linearGradient id="astro-suit" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#f8fafc"/>
+                    <stop offset="1" stop-color="#a3b1c4"/>
+                  </linearGradient>
+                  <linearGradient id="astro-visor" x1="0.15" y1="0" x2="0.85" y2="1">
+                    <stop offset="0" stop-color="#fde68a"/>
+                    <stop offset="0.35" stop-color="#f59e0b"/>
+                    <stop offset="0.7" stop-color="#b45309"/>
+                    <stop offset="1" stop-color="#451a03"/>
+                  </linearGradient>
+                  <radialGradient id="astro-glass" cx="35%" cy="25%" r="75%">
+                    <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+                    <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+                    <stop offset="1" stop-color="#cfae70" stop-opacity="0.12"/>
+                  </radialGradient>
+                  <clipPath id="astro-window"><circle cx="160" cy="145" r="86"/></clipPath>
+                  <clipPath id="astro-helmet"><circle cx="160" cy="140" r="116"/></clipPath>
+                </defs>
+
+                <!-- Backpack and suit -->
+                <rect x="52" y="200" width="216" height="172" rx="46" fill="#94a3b8"/>
+                <path d="M 34 372 C 34 292 82 250 160 250 C 238 250 286 292 286 372 Z" fill="url(#astro-suit)"/>
+                <path d="M 98 300 C 104 330 104 350 100 372 M 222 300 C 216 330 216 350 220 372" stroke="#cbd5e1" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <circle cx="80" cy="306" r="14" fill="#0b1424" stroke="#cfae70" stroke-width="2"/>
+                <path d="M80 297.5l2.4 5 5.4.6-4 3.7 1.1 5.3-4.9-2.8-4.9 2.8 1.1-5.3-4-3.7 5.4-.6z" fill="#cfae70"/>
+                <rect x="126" y="292" width="68" height="44" rx="9" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+                <rect x="136" y="301" width="26" height="12" rx="3" fill="#0f766e"/>
+                <circle cx="176" cy="307" r="4" fill="#ef4444"/>
+                <circle cx="140" cy="325" r="3.5" fill="#22c55e"/>
+                <circle cx="152" cy="325" r="3.5" fill="#38bdf8"/>
+                <rect x="164" y="321" width="20" height="8" rx="2" fill="#94a3b8"/>
+                <ellipse cx="160" cy="252" rx="80" ry="20" fill="#7c8ca3"/>
+                <ellipse cx="160" cy="248" rx="70" ry="14" fill="#475569"/>
+
+                <!-- Helmet lamps and shell -->
+                <rect x="30" y="118" width="16" height="40" rx="6" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+                <circle cx="38" cy="130" r="4" fill="#fef3c7"/>
+                <rect x="274" y="118" width="16" height="40" rx="6" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+                <circle cx="282" cy="130" r="4" fill="#fef3c7"/>
+                <circle cx="160" cy="140" r="116" fill="url(#astro-shell)"/>
+                <circle cx="160" cy="145" r="92" fill="#334155"/>
+
+                <!-- Inside the helmet: your face -->
+                <g clip-path="url(#astro-window)">
+                  <rect x="70" y="55" width="180" height="180" fill="#0b1220"/>
+                  <!-- Your photo (photo.jpg: square headshot, background removed, on a space backdrop).
+                       To change it, replace photo.jpg and bump the ?v= number so browsers fetch the new one. -->
+                  <image href="../photo.jpg?v=2" x="74" y="59" width="172" height="172" preserveAspectRatio="xMidYMid slice"/>
+                  <circle cx="160" cy="145" r="86" fill="url(#astro-glass)"/>
+                </g>
+
+                <!-- Gold visor: script.js slides it up as you scroll -->
+                <g clip-path="url(#astro-helmet)">
+                  <g id="visor">
+                    <circle cx="160" cy="145" r="90" fill="url(#astro-visor)"/>
+                    <path d="M 96 110 C 108 82 134 66 164 64" stroke="#ffffff" stroke-opacity="0.75" stroke-width="7" fill="none" stroke-linecap="round"/>
+                    <path d="M 92 134 C 92.5 128 93.5 123 95.5 118" stroke="#ffffff" stroke-opacity="0.6" stroke-width="5" fill="none" stroke-linecap="round"/>
+                    <path d="M 92 202 C 130 178 196 178 232 198" stroke="#cfae70" stroke-opacity="0.55" stroke-width="3" fill="none"/>
+                    <circle cx="205" cy="98" r="1.8" fill="#ffffff"/>
+                    <circle cx="221" cy="121" r="1.2" fill="#ffffff"/>
+                    <circle cx="190" cy="82" r="1" fill="#ffffff"/>
+                    <circle cx="160" cy="145" r="90" fill="none" stroke="#78350f" stroke-opacity="0.5" stroke-width="2"/>
+                  </g>
+                </g>
+                <path d="M 70 70 C 92 44 126 30 160 28" stroke="#ffffff" stroke-opacity="0.9" stroke-width="6" fill="none" stroke-linecap="round"/>
+              </svg>
+              <span class="astro-hello">سلام، من سجادم</span>
+            </div>
+
+            <svg class="art orbit-rings orbit-front" viewBox="-300 -190 600 380" aria-hidden="true"><g id="rings-front"></g></svg>
+
+            <a class="body body-a" href="research.html" data-a="215" data-b="62" data-period="16" data-phase="0.15">
+              <span class="body-dot"></span>
+              <span class="body-label">یادگیری ماشین</span>
+            </a>
+            <a class="body body-b" href="research.html" data-a="272" data-b="86" data-period="27" data-phase="0.62">
+              <span class="body-dot"></span>
+              <span class="body-label">داده‌های عصبی</span>
+            </a>
+            <a class="body body-sat" href="research.html" data-a="168" data-b="46" data-period="10" data-phase="0.9">
+              <svg class="art sat" viewBox="0 0 40 24" width="36" height="22" aria-hidden="true">
+                <rect x="0" y="7" width="13" height="10" rx="1" fill="#38bdf8"/>
+                <rect x="27" y="7" width="13" height="10" rx="1" fill="#38bdf8"/>
+                <path d="M4.3 7v10M8.7 7v10M31.3 7v10M35.7 7v10" stroke="#0c4a6e" stroke-width="1"/>
+                <rect x="13" y="11" width="14" height="2" fill="#94a3b8"/>
+                <rect x="15" y="5" width="10" height="14" rx="2.5" fill="#e2e8f0"/>
+                <circle cx="20" cy="9.5" r="1.8" fill="#f59e0b"/>
+              </svg>
+              <span class="body-label">اولتراسوند متمرکز</span>
+            </a>
+          </div>
+          <p class="space-hint">
+            <span class="hint-visor">↓ اسکرول کنید تا شیشه کلاه بالا برود</span><br>
+            <span class="hint-mouse">کلیک برای شهاب · نگه‌داشتن برای سرعت نور</span>
+            <span class="hint-touch">ضربه برای شهاب · نگه‌داشتن برای سرعت نور</span>
+          </p>
+        </div>
+      </div>
+
+      <a href="#flight" class="scroll-cue" aria-label="رفتن به دفترچه پرواز"><span></span></a>
+    </section>
+
+    <!-- ===================== Flight log: paper plane over a 3D globe ===================== -->
+    <!-- Scrolling flies the paper plane Ahvaz → Tehran → Nashville; the globe turns to follow it.
+         The cities and timing live in script.js (look for "Flight log"). -->
+    <section class="journey flight" id="flight" aria-labelledby="flight-title">
+      <div class="journey-sticky">
+        <canvas class="flight-canvas" dir="ltr" aria-hidden="true"></canvas>
+        <img class="flight-plane" src="../plane.png?v=2" alt="" aria-hidden="true">
+
+        <div class="container journey-ui">
+          <div class="journey-head">
+            <span class="section-num">دفترچه پرواز</span>
+            <h2 id="flight-title">از اهواز تا نشویل</h2>
+            <p class="journey-sub">سه شهر، یک هواپیمای کاغذی.</p>
+          </div>
+
+          <dl class="hud">
+            <div><dt>مسافت پیموده‌شده</dt><dd data-flown>۰ کیلومتر</dd></div>
+            <div><dt>اکنون</dt><dd data-now>اهواز</dd></div>
+          </dl>
+
+          <ol class="mission-log">
+            <li data-at="0">
+              <span class="ml-num">۰۱</span>
+              <div><b><img class="ml-logo" src="../logos/chamran.png?v=2" alt="نشان دانشگاه شهید چمران اهواز" width="28" height="28">اهواز، ایران</b><p>کارشناسی مهندسی برق، دانشگاه شهید چمران اهواز (۲۰۱۶&ndash;۲۰۲۱).</p></div>
+            </li>
+            <li data-at="0.28">
+              <span class="ml-num">۰۲</span>
+              <div><b><img class="ml-logo" src="../logos/sharif.png?v=2" alt="نشان دانشگاه صنعتی شریف" width="28" height="28">تهران، ایران</b><p>کارشناسی ارشد مهندسی پزشکی، دانشگاه صنعتی شریف (۲۰۲۱&ndash;۲۰۲۴).</p></div>
+            </li>
+            <li data-at="0.84">
+              <span class="ml-num">۰۳</span>
+              <div><b><img class="ml-logo" src="../logos/vanderbilt.png?v=2" alt="نشان دانشگاه وندربیلت" width="28" height="28">دانشگاه وندربیلت، نشویل</b><p>پژوهشگر تحصیلات تکمیلی از ۲۰۲۴؛ دانشجوی دکتری علوم کامپیوتر از ۲۰۲۶ با پروفسور میزی ژو.</p></div>
+            </li>
+          </ol>
+        </div>
+
+        <p class="journey-hint">
+          برای برخاستن اسکرول کنید
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== Rocket journey ===================== -->
+    <!-- Scrolling through this section flies the rocket from Earth to the Moon.
+         Each mission-log item has data-at = how far along the flight it lights up (0 = launch, 0.985 = landing). -->
+    <section class="journey" id="journey" aria-labelledby="journey-title">
+      <div class="journey-sticky">
+        <canvas class="stars" aria-hidden="true"></canvas>
+        <span class="shooting-star s1" aria-hidden="true"></span>
+        <span class="shooting-star s2" aria-hidden="true"></span>
+
+        <svg class="art journey-scene" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <defs>
+            <radialGradient id="earth-fill" cx="35%" cy="22%" r="80%">
+              <stop offset="0" stop-color="#4f9dff"/>
+              <stop offset="0.45" stop-color="#1d4ed8"/>
+              <stop offset="1" stop-color="#0a1a4a"/>
+            </radialGradient>
+            <radialGradient id="earth-atmo" cx="50%" cy="50%" r="50%">
+              <stop offset="0.84" stop-color="#38bdf8" stop-opacity="0"/>
+              <stop offset="0.9" stop-color="#cfae70" stop-opacity="0.4"/>
+              <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="moon-fill" cx="38%" cy="30%" r="75%">
+              <stop offset="0" stop-color="#f8fafc"/>
+              <stop offset="0.6" stop-color="#cbd5e1"/>
+              <stop offset="1" stop-color="#64748b"/>
+            </radialGradient>
+            <radialGradient id="moon-halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0.5" stop-color="#e2e8f0" stop-opacity="0.2"/>
+              <stop offset="1" stop-color="#e2e8f0" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="trail-grad" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#cfae70"/>
+              <stop offset="0.55" stop-color="#e3c993"/>
+              <stop offset="1" stop-color="#f0dcb0"/>
+            </linearGradient>
+            <linearGradient id="flame-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff7ae"/>
+              <stop offset="0.35" stop-color="#fbbf24"/>
+              <stop offset="0.75" stop-color="#f97316"/>
+              <stop offset="1" stop-color="#ef4444" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="body-grad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#cbd5e1"/>
+              <stop offset="0.45" stop-color="#ffffff"/>
+              <stop offset="1" stop-color="#94a3b8"/>
+            </linearGradient>
+            <clipPath id="earth-clip"><circle cx="180" cy="1080" r="260"/></clipPath>
+          </defs>
+
+          <!-- Earth -->
+          <circle cx="180" cy="1080" r="310" fill="url(#earth-atmo)"/>
+          <circle cx="180" cy="1080" r="260" fill="url(#earth-fill)"/>
+          <g clip-path="url(#earth-clip)" fill="#34d399" opacity="0.5">
+            <path d="M60 860 C 110 830 170 850 190 880 C 210 910 160 930 120 925 C 80 920 30 900 60 860 Z"/>
+            <path d="M262 852 C 302 846 342 872 352 906 C 332 930 292 925 272 900 C 256 880 246 862 262 852 Z"/>
+            <path d="M120 962 C 170 946 232 960 242 990 C 202 1010 142 1005 112 986 Z"/>
+          </g>
+
+          <!-- Moon -->
+          <circle class="moon-glow" cx="600" cy="250" r="160" fill="url(#moon-halo)"/>
+          <circle cx="600" cy="250" r="90" fill="url(#moon-fill)"/>
+          <g fill="#475569" opacity="0.28">
+            <circle cx="570" cy="225" r="16"/>
+            <circle cx="632" cy="282" r="22"/>
+            <circle cx="622" cy="204" r="9"/>
+            <circle cx="560" cy="292" r="10"/>
+            <circle cx="657" cy="236" r="7"/>
+          </g>
+
+          <!-- Flight path: dotted guide + glowing trail that grows as you scroll -->
+          <path id="flight-path" d="M 250 792 C 250 630 120 580 250 450 S 420 200 470 130 C 510 70 600 60 600 124"
+                fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>
+          <path id="flight-trail" d="M 250 792 C 250 630 120 580 250 450 S 420 200 470 130 C 510 70 600 60 600 124"
+                fill="none" stroke="url(#trail-grad)" stroke-width="3" stroke-linecap="round"/>
+          <g id="markers"></g>
+
+          <!-- Landing: ring + flag -->
+          <circle class="touchdown" cx="600" cy="160" r="12" fill="none" stroke="#cfae70" stroke-width="2"/>
+          <g class="flag">
+            <line x1="646" y1="174" x2="646" y2="118" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M647 119 L 684 128 L 647 139 Z" fill="#cfae70"/>
+          </g>
+
+          <!-- Rocket (drawn pointing up, centred on its body) -->
+          <g id="rocket" transform="translate(250 792)">
+            <g class="flame-wrap">
+              <path id="flame" d="M -9 34 Q -12 56 0 86 Q 12 56 9 34 Z" fill="url(#flame-grad)"/>
+              <path d="M -4.5 34 Q -6 48 0 62 Q 6 48 4.5 34 Z" fill="#fffbe6"/>
+            </g>
+            <path d="M -13 6 L -27 32 L -27 40 L -12 32 Z" fill="#ef4444"/>
+            <path d="M 13 6 L 27 32 L 27 40 L 12 32 Z" fill="#dc2626"/>
+            <path d="M -8 30 L 8 30 L 10 37 L -10 37 Z" fill="#475569"/>
+            <path d="M 0 -46 C 15 -32 16 -6 14 31 L -14 31 C -16 -6 -15 -32 0 -46 Z" fill="url(#body-grad)"/>
+            <path d="M 0 -46 C 8 -39 12 -31 13.5 -22 L -13.5 -22 C -12 -31 -8 -39 0 -46 Z" fill="#ef4444"/>
+            <rect x="-14.4" y="20" width="28.8" height="4" fill="#ef4444"/>
+            <rect x="-1.6" y="14" width="3.2" height="24" rx="1.2" fill="#b91c1c"/>
+            <circle cy="-4" r="7.5" fill="#94a3b8"/>
+            <circle cy="-4" r="5.5" fill="#1e3a8a"/>
+            <circle cx="-1.8" cy="-6" r="1.8" fill="#bfdbfe"/>
+          </g>
+        </svg>
+
+        <div class="container journey-ui">
+          <div class="journey-head">
+            <span class="section-num">گزارش مأموریت</span>
+            <h2 id="journey-title">آزمایشگاه به آزمایشگاه</h2>
+            <p class="journey-sub">همه آزمایشگاه‌هایی که در آن‌ها کار کرده‌ام، از زمین تا ماه.</p>
+          </div>
+
+          <dl class="hud">
+            <div><dt>فاصله تا ماه</dt><dd data-distance>۳۸۴٬۴۰۰ کیلومتر</dd></div>
+            <div><dt>مأموریت</dt><dd data-progress>۰٪</dd></div>
+          </dl>
+
+          <ol class="mission-log">
+            <li data-at="0">
+              <span class="ml-num">۰۰</span>
+              <div><b>پرتاب · Winiapp</b><p>اهواز، ۲۰۱۸&ndash;۲۰۲۱. سخت‌افزار LoRa و یادگیری ماشین برای جست‌وجو و نجات با پهپاد.</p></div>
+            </li>
+            <li data-at="0.2">
+              <span class="ml-num">۰۱</span>
+              <div><b>جدایی مرحله · آزمایشگاه پرندگان IPM</b><p>پژوهشگاه دانش‌های بنیادی، تهران، ۲۰۲۱&ndash;۲۰۲۴. پایان‌نامه ارشد: انتقال توان بی‌سیم برای ثبت عصبی در پرندگانِ در حال حرکت آزاد.</p></div>
+            </li>
+            <li data-at="0.4">
+              <span class="ml-num">۰۲</span>
+              <div><b>مدار · مرکز مغز شریف</b><p>دانشگاه صنعتی شریف، تهران، ۲۰۲۱&ndash;۲۰۲۴. پردازش سیگنال‌های عصبی برای پروژه‌های رابط مغز و رایانه.</p></div>
+            </li>
+            <li data-at="0.6">
+              <span class="ml-num">۰۳</span>
+              <div><b>حرکت به سوی ماه · آزمایشگاه Attention Circuits Control</b><p>وندربیلت، ۲۰۲۴&ndash;. اولتراسوند متمرکز تالاموس؛ مدل‌های رمزگذاری عصبی قشر سینگولیت قدامی.</p></div>
+            </li>
+            <li data-at="0.8">
+              <span class="ml-num">۰۴</span>
+              <div><b>نزدیک شدن به ماه · آزمایشگاه ژو</b><p>وندربیلت، ۲۰۲۶&ndash;. دکتری علوم کامپیوتر: انتقال برچسب در شرایط تغییر توزیع.</p></div>
+            </li>
+            <li data-at="0.985">
+              <span class="ml-num">۰۵</span>
+              <div><b>فرود · باز</b><p>محل فرود هنوز باز است: موقعیت، آزمایشگاه یا تیم بعدی.</p></div>
+            </li>
+          </ol>
+        </div>
+
+        <p class="journey-hint">
+          برای پرتاب اسکرول کنید
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== Explore: departures board ===================== -->
+    <section class="section" aria-labelledby="explore-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-num">پروازهای بعدی</span>
+            <h2 id="explore-title">مقصدتان را انتخاب کنید</h2>
+          </div>
+          <p class="section-sub board-clock" aria-hidden="true">نشویل <span id="board-time">--:--:--</span></p>
+        </div>
+
+        <nav class="board" aria-label="بخش‌های سایت">
+          <div class="board-head" aria-hidden="true">
+            <span>سیاره</span><span>مقصد</span><span>محموله</span><span>وضعیت</span><span></span>
+          </div>
+          <a class="board-row reveal" style="--d:0" href="research.html" aria-label="پژوهش: نظریه، داده‌های عصبی، اولتراسوند متمرکز">
+            <span class="b-gate">
+              <svg class="art planet" viewBox="0 0 40 40" aria-hidden="true">
+                <defs>
+                  <radialGradient id="pl-mercury-b" cx="35%" cy="32%" r="75%"><stop offset="0" stop-color="#c9c5bd"/><stop offset="1" stop-color="#5d5a55"/></radialGradient>
+                  <radialGradient id="pl-mercury-s" cx="32%" cy="28%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity="0.28"/><stop offset="0.45" stop-color="#fff" stop-opacity="0"/><stop offset="0.75" stop-color="#000" stop-opacity="0.15"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></radialGradient>
+                  <clipPath id="pl-mercury-c"><circle cx="20" cy="20" r="17"/></clipPath>
+                </defs>
+                <circle cx="20" cy="20" r="17" fill="url(#pl-mercury-b)"/>
+                <g clip-path="url(#pl-mercury-c)"><g class="surface"><g fill="#4a4743" fill-opacity="0.45"><circle cx="13" cy="14" r="3"/><circle cx="25" cy="11" r="1.8"/><circle cx="22" cy="23" r="4"/><circle cx="11" cy="26" r="2"/><circle cx="30" cy="22" r="1.5"/><circle cx="17" cy="31" r="1.6"/></g><g fill="none" stroke="#e8e4dc" stroke-opacity="0.35" stroke-width="0.7"><circle cx="13" cy="14" r="3"/><circle cx="22" cy="23" r="4"/></g></g></g>
+                <circle cx="20" cy="20" r="17" fill="url(#pl-mercury-s)"/>
+              </svg>
+              <span class="b-planet">عطارد</span>
+            </span>
+            <span class="b-dest flap" data-text="پژوهش" aria-hidden="true">پژوهش</span>
+            <span class="b-info">نظریه، داده‌های عصبی، اولتراسوند متمرکز</span>
+            <span class="b-status boarding">در حال سوار شدن</span>
+            <span class="b-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="board-row reveal" style="--d:1" href="publications.html" aria-label="مقالات: ۹ مقاله، دست‌نوشته و پوستر">
+            <span class="b-gate">
+              <svg class="art planet" viewBox="0 0 40 40" aria-hidden="true">
+                <defs>
+                  <radialGradient id="pl-venus-b" cx="35%" cy="32%" r="75%"><stop offset="0" stop-color="#f6e3b4"/><stop offset="1" stop-color="#b9853f"/></radialGradient>
+                  <radialGradient id="pl-venus-s" cx="32%" cy="28%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity="0.28"/><stop offset="0.45" stop-color="#fff" stop-opacity="0"/><stop offset="0.75" stop-color="#000" stop-opacity="0.15"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></radialGradient>
+                  <clipPath id="pl-venus-c"><circle cx="20" cy="20" r="17"/></clipPath>
+                </defs>
+                <circle cx="20" cy="20" r="19" fill="none" stroke="#f6e3b4" stroke-opacity="0.45" stroke-width="1.5"/><circle cx="20" cy="20" r="17" fill="url(#pl-venus-b)"/>
+                <g clip-path="url(#pl-venus-c)"><g class="surface"><g fill="none" stroke-linecap="round"><path d="M2 13 Q 14 9 24 13 T 40 12" stroke="#fff4d6" stroke-opacity="0.55" stroke-width="2.5"/><path d="M0 20 Q 12 17 22 21 T 40 19" stroke="#c99b55" stroke-opacity="0.6" stroke-width="3"/><path d="M2 28 Q 14 25 26 29 T 40 27" stroke="#fff4d6" stroke-opacity="0.4" stroke-width="2"/></g></g></g>
+                <circle cx="20" cy="20" r="17" fill="url(#pl-venus-s)"/>
+              </svg>
+              <span class="b-planet">زهره</span>
+            </span>
+            <span class="b-dest flap" data-text="مقالات" aria-hidden="true">مقالات</span>
+            <span class="b-info">۹ مقاله، دست‌نوشته و پوستر</span>
+            <span class="b-status">به‌موقع</span>
+            <span class="b-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="board-row reveal" style="--d:2" href="side-quests.html" aria-label="ماموریت‌های فرعی: مسابقه پیپت، بسکتبال ۳×۳، دوی ۵ کیلومتر">
+            <span class="b-gate">
+              <svg class="art planet" viewBox="0 0 40 40" aria-hidden="true">
+                <defs>
+                  <radialGradient id="pl-jupiter-b" cx="35%" cy="32%" r="75%"><stop offset="0" stop-color="#f3dcb4"/><stop offset="1" stop-color="#a86f3c"/></radialGradient>
+                  <radialGradient id="pl-jupiter-s" cx="32%" cy="28%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity="0.28"/><stop offset="0.45" stop-color="#fff" stop-opacity="0"/><stop offset="0.75" stop-color="#000" stop-opacity="0.15"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></radialGradient>
+                  <clipPath id="pl-jupiter-c"><circle cx="20" cy="20" r="17"/></clipPath>
+                </defs>
+                <circle cx="20" cy="20" r="17" fill="url(#pl-jupiter-b)"/>
+                <g clip-path="url(#pl-jupiter-c)"><g class="surface"><g fill="none" stroke-linecap="round"><path d="M0 9 Q 20 7 40 9" stroke="#c8894f" stroke-width="2.5"/><path d="M0 15 Q 20 13 40 15" stroke="#fbe8c6" stroke-opacity="0.8" stroke-width="2"/><path d="M0 21 Q 20 19 40 21" stroke="#b8743d" stroke-width="3.2"/><path d="M0 27 Q 20 25 40 27" stroke="#fbe8c6" stroke-opacity="0.7" stroke-width="2"/><path d="M0 32 Q 20 30 40 32" stroke="#c8894f" stroke-width="2.4"/></g><ellipse cx="25" cy="24.5" rx="4" ry="2.4" fill="#c0442a"/></g></g>
+                <circle cx="20" cy="20" r="17" fill="url(#pl-jupiter-s)"/>
+              </svg>
+              <span class="b-planet">مشتری</span>
+            </span>
+            <span class="b-dest flap" data-text="ماموریت‌های فرعی" aria-hidden="true">ماموریت‌های فرعی</span>
+            <span class="b-info">مسابقه پیپت، بسکتبال ۳×۳، دوی ۵ کیلومتر با لباس مبدل</span>
+            <span class="b-status bonus">جایزه</span>
+            <span class="b-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="board-row reveal" style="--d:3" href="news.html" aria-label="اخبار: سخنرانی‌ها، جوایز، سفرها و تازه‌ها">
+            <span class="b-gate">
+              <svg class="art planet" viewBox="0 0 40 40" aria-hidden="true">
+                <defs>
+                  <radialGradient id="pl-earth-b" cx="35%" cy="32%" r="75%"><stop offset="0" stop-color="#4f9be0"/><stop offset="1" stop-color="#0f3462"/></radialGradient>
+                  <radialGradient id="pl-earth-s" cx="32%" cy="28%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity="0.28"/><stop offset="0.45" stop-color="#fff" stop-opacity="0"/><stop offset="0.75" stop-color="#000" stop-opacity="0.15"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></radialGradient>
+                  <clipPath id="pl-earth-c"><circle cx="20" cy="20" r="17"/></clipPath>
+                </defs>
+                <circle cx="20" cy="20" r="19" fill="none" stroke="#7cc4ff" stroke-opacity="0.45" stroke-width="1.5"/><circle cx="20" cy="20" r="17" fill="url(#pl-earth-b)"/>
+                <g clip-path="url(#pl-earth-c)"><g class="surface"><g fill="#5fa35a"><path d="M8 10 q5 -3 9 1 q2 4 -2 6 q-2 4 -6 2 q-4 -3 -1 -9z"/><path d="M22 18 q6 -2 9 3 q1 5 -4 7 q-3 3 -5 -1 q-3 -5 0 -9z"/><path d="M12 26 q3 0 4 3 q-1 3 -4 2 q-2 -2 0 -5z"/></g><g fill="none" stroke="#fff" stroke-opacity="0.7" stroke-linecap="round" stroke-width="1.4"><path d="M4 20 q6 -2 10 0"/><path d="M20 9 q5 -2 9 0"/><path d="M18 32 q6 -2 12 0"/></g></g></g>
+                <circle cx="20" cy="20" r="17" fill="url(#pl-earth-s)"/>
+              </svg>
+              <span class="b-planet">زمین</span>
+            </span>
+            <span class="b-dest flap" data-text="اخبار" aria-hidden="true">اخبار</span>
+            <span class="b-info">سخنرانی‌ها، جوایز، سفرها و تازه‌ها</span>
+            <span class="b-status">زنده</span>
+            <span class="b-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="board-row reveal" style="--d:4" href="contact.html" aria-label="تماس: همکاری‌ها و پرسش‌ها">
+            <span class="b-gate">
+              <svg class="art planet" viewBox="0 0 40 40" aria-hidden="true">
+                <defs>
+                  <radialGradient id="pl-mars-b" cx="35%" cy="32%" r="75%"><stop offset="0" stop-color="#f08a55"/><stop offset="1" stop-color="#7a2e15"/></radialGradient>
+                  <radialGradient id="pl-mars-s" cx="32%" cy="28%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity="0.28"/><stop offset="0.45" stop-color="#fff" stop-opacity="0"/><stop offset="0.75" stop-color="#000" stop-opacity="0.15"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></radialGradient>
+                  <clipPath id="pl-mars-c"><circle cx="20" cy="20" r="17"/></clipPath>
+                </defs>
+                <circle cx="20" cy="20" r="17" fill="url(#pl-mars-b)"/>
+                <g clip-path="url(#pl-mars-c)"><g class="surface"><g fill="#8f3a1c" fill-opacity="0.55"><path d="M6 18 q6 -4 12 0 q-2 5 -8 4 q-4 -1 -4 -4z"/><path d="M22 24 q5 -3 10 1 q-1 4 -6 4 q-4 -1 -4 -5z"/><circle cx="26" cy="13" r="2"/></g><ellipse cx="20" cy="4.2" rx="7" ry="2.6" fill="#fff" fill-opacity="0.85"/></g></g>
+                <circle cx="20" cy="20" r="17" fill="url(#pl-mars-s)"/>
+              </svg>
+              <span class="b-planet">مریخ</span>
+            </span>
+            <span class="b-dest flap" data-text="تماس" aria-hidden="true">تماس</span>
+            <span class="b-info">همکاری‌ها و پرسش‌ها</span>
+            <span class="b-status">کانال باز</span>
+            <span class="b-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== Footer (same on every page) ===================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© ۲۰۲۶ سجاد احمدی‌نبی</span>
+      <nav class="footer-links" aria-label="پانویس">
+        <a href="research.html">پژوهش</a>
+        <a href="publications.html">مقالات</a>
+        <a href="side-quests.html">ماموریت‌های فرعی</a>
+        <a href="news.html">اخبار</a>
+        <a href="contact.html">تماس</a>
+      </nav>
+      <a href="#top" class="text-link">بازگشت به بالا
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </a>
+    </div>
+    <p class="container sky-hint">✦ روی آسمان خالی کلیک کنید تا شهاب ببینید · نگه دارید برای سرعت نور</p>
+  </footer>
+</body>
+</html>

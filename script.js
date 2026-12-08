@@ -2,6 +2,10 @@
   const root = document.documentElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
+  // Farsi pages (/fa/) set <html lang="fa">: translated strings, Persian digits, no letter-scramble effects
+  const FA = root.lang === 'fa';
+  const BASE = FA ? '../' : '';
+  const NUM = FA ? 'fa-IR' : 'en-US';
 
   /* ---------- Starfield background on every page ----------
      You drift slowly through the stars; the mouse adds parallax.
@@ -300,6 +304,12 @@
       { name: 'Nashville', coords: [-86.8027, 36.1447], tag: 'Ph.D. · 2024–', logo: 'logos/vanderbilt.png?v=2',
         closeName: 'Vanderbilt University', closeTag: 'Nashville, TN · Ph.D. · 2024–' },
     ];
+    if (FA) {
+      Object.assign(CITIES[0], { name: 'اهواز', tag: 'کارشناسی · ۲۰۱۶–۲۰۲۱' });
+      Object.assign(CITIES[1], { name: 'تهران', tag: 'کارشناسی ارشد · ۲۰۲۱–۲۰۲۴' });
+      Object.assign(CITIES[2], { name: 'نشویل', tag: 'دکتری · ۲۰۲۴–', closeName: 'دانشگاه وندربیلت', closeTag: 'نشویل، تنسی · دکتری · ۲۰۲۴–' });
+    }
+    CITIES.forEach((c) => { c.logo = BASE + c.logo; });
     CITIES.forEach((c) => {
       c.img = new Image();
       c.img.onload = () => requestDraw();
@@ -322,6 +332,7 @@
       { text: 'TENNESSEE', coords: [-85.4, 35.5], minZoom: 8 },
       { text: 'KENTUCKY', coords: [-85.9, 37.1], minZoom: 8 },
     ];
+    if (FA) ['ایران', 'عراق', 'خلیج فارس', 'دریای خزر', 'تنسی', 'کنتاکی'].forEach((t, i) => { PLACES[i].text = t; });
     const EARTH_KM = 6371;
     const PLANE_HEADING = -17.2;   // the drawing's nose points this many degrees above horizontal
     const TAU = Math.PI * 2;
@@ -408,6 +419,7 @@
       } else {
         const sceneLeft = Math.max(0, (W - 1140) / 2) + 410;   // same column as the rocket scene
         cx = (sceneLeft + W) / 2; cy = 88 + (H - 88) / 2; R = Math.min(W - sceneLeft, H - 88) * 0.42;
+        if (FA) cx = W - cx;   // right-to-left page: text column is on the right, globe on the left
       }
       projection.clipExtent([[-20, -20], [W + 20, H + 20]]);   // skip drawing off-screen map when zoomed in
       stars = Array.from({ length: Math.round((W * H) / 3200) }, () => ({
@@ -466,7 +478,7 @@
       // country, sea and state names once the camera is close
       const view = st.coords;
       ctx.textAlign = 'center';
-      ctx.font = '500 11px "JetBrains Mono", monospace';
+      ctx.font = (FA ? '500 12px Vazirmatn, sans-serif' : '500 11px "JetBrains Mono", monospace');
       for (const pl of PLACES) {
         if (z < pl.minZoom || d3.geoDistance(pl.coords, view) > 1.4) continue;
         const [x, y] = projection(pl.coords);
@@ -513,10 +525,10 @@
         const ly = crowded ? y + 2 : crowdedAbove ? y - 34 : y + 28;
         ctx.textAlign = crowded ? 'right' : 'center';
         ctx.fillStyle = '#eaf0ff';
-        ctx.font = close ? '600 17px Inter, sans-serif' : '600 14px Inter, sans-serif';
+        ctx.font = (close ? '600 17px ' : '600 14px ') + (FA ? 'Vazirmatn, sans-serif' : 'Inter, sans-serif');
         ctx.fillText(close ? c.closeName : c.name, lx, ly + (close ? 4 : 0));
         ctx.fillStyle = 'rgba(170, 179, 212, 0.95)';
-        ctx.font = '500 11px "JetBrains Mono", monospace';
+        ctx.font = (FA ? '500 12px Vazirmatn, sans-serif' : '500 11px "JetBrains Mono", monospace');
         ctx.fillText(close ? c.closeTag : c.tag, lx, ly + (close ? 24 : 16));
 
         // university logo badge: under the label normally, beside it when cities crowd together
@@ -525,7 +537,7 @@
         let bx = x, by = ly + (close ? 24 : 16) + rb + 12;
         if (crowded) {
           ctx.font = '600 14px Inter, sans-serif';
-          const textW = Math.max(ctx.measureText(c.name).width, (() => { ctx.font = '500 11px "JetBrains Mono", monospace'; return ctx.measureText(c.tag).width; })());
+          const textW = Math.max(ctx.measureText(c.name).width, (() => { ctx.font = (FA ? '500 12px Vazirmatn, sans-serif' : '500 11px "JetBrains Mono", monospace'); return ctx.measureText(c.tag).width; })());
           bx = lx - textW - rb - 10; by = ly + 4;
         } else if (crowdedAbove) {
           by = ly - 14 - rb - 6;
@@ -566,7 +578,7 @@
         li.classList.toggle('done', i < current);
         li.classList.toggle('active', i === current);
       });
-      if (flownEl) flownEl.textContent = `${Math.round(st.km).toLocaleString('en-US')} km`;
+      if (flownEl) flownEl.textContent = `${Math.round(st.km).toLocaleString(NUM)} ${FA ? 'کیلومتر' : 'km'}`;
       if (nowEl) nowEl.textContent = st.city === null ? `→ ${CITIES[LEGS[st.leg].to].name}` : CITIES[st.city].name;
       section.classList.toggle('launched', p > 0.02);
     };
@@ -699,8 +711,8 @@
       });
       markers.forEach((m, i) => m && m.classList.toggle('passed', p >= stops[i]));
 
-      if (distEl) distEl.textContent = `${Math.round(MOON_KM * (landed ? 0 : 1 - p)).toLocaleString('en-US')} km`;
-      if (pctEl) pctEl.textContent = landed ? 'Landed' : `${Math.round(p * 100)}%`;
+      if (distEl) distEl.textContent = `${Math.round(MOON_KM * (landed ? 0 : 1 - p)).toLocaleString(NUM)} ${FA ? 'کیلومتر' : 'km'}`;
+      if (pctEl) pctEl.textContent = landed ? (FA ? 'فرود آمد' : 'Landed') : `${Math.round(p * 100).toLocaleString(NUM)}${FA ? '٪' : '%'}`;
       if (stars) stars.style.transform = `translate3d(0, ${(-p * 22).toFixed(2)}%, 0)`;
     };
 
@@ -780,7 +792,7 @@
     }, 32);
   };
   const heads = document.querySelectorAll('h1, h2');
-  if ('IntersectionObserver' in window && !reduceMotion) {
+  if ('IntersectionObserver' in window && !reduceMotion && !FA) {
     const ho = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) { decode(entry.target); ho.unobserve(entry.target); }
@@ -792,7 +804,7 @@
   /* ---------- Departures board: split-flap letters + Nashville clock ---------- */
   const FLAPS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   const flaps = document.querySelectorAll('.flap');
-  flaps.forEach((el) => {
+  if (!FA) flaps.forEach((el) => {
     el.innerHTML = [...el.dataset.text].map((ch) => (ch === ' ' ? '<span class="ch gap"> </span>' : `<span class="ch">${ch}</span>`)).join('');
   });
   const flip = (el) => {
@@ -809,7 +821,7 @@
     }, 45);
   };
   const board = document.querySelector('.board');
-  if (board && !reduceMotion) {
+  if (board && !reduceMotion && !FA) {
     if ('IntersectionObserver' in window) {
       const bo = new IntersectionObserver((entries) => {
         if (entries[0].isIntersecting) { flaps.forEach(flip); bo.disconnect(); }
@@ -822,7 +834,7 @@
   }
   const clock = document.getElementById('board-time');
   if (clock) {
-    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+    const fmt = new Intl.DateTimeFormat(FA ? 'fa-IR' : 'en-US', { timeZone: 'America/Chicago', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
     const tick = () => { clock.textContent = fmt.format(new Date()); };
     tick();
     setInterval(tick, 1000);
@@ -853,7 +865,7 @@
     el,
     time: el.querySelector('.wc-time'),
     sky: el.querySelector('.wc-sky'),
-    fmt: new Intl.DateTimeFormat('en-GB', { timeZone: el.dataset.tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }),
+    fmt: new Intl.DateTimeFormat(FA ? 'fa-IR' : 'en-GB', { timeZone: el.dataset.tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }),
   }));
   if (wclocks.length) {
     const tickClocks = () => {
@@ -861,7 +873,7 @@
       wclocks.forEach((c) => {
         const [hh, mm, ss] = c.fmt.format(now).split(':');
         c.time.innerHTML = `${hh}:${mm}<small>:${ss}</small>`;
-        const hr = +hh;
+        const hr = +hh.replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
         c.sky.textContent = hr >= 6 && hr < 18 ? '☀' : '☾';
       });
     };
@@ -892,10 +904,10 @@
     const label = copyBtn.querySelector('span');
     try {
       await navigator.clipboard.writeText(copyBtn.dataset.email);
-      label.textContent = 'Copied!';
+      label.textContent = FA ? 'کپی شد!' : 'Copied!';
     } catch (e) {
       label.textContent = copyBtn.dataset.email;
     }
-    setTimeout(() => { label.textContent = 'Copy email'; }, 2000);
+    setTimeout(() => { label.textContent = FA ? 'کپی ایمیل' : 'Copy email'; }, 2000);
   });
 })();
