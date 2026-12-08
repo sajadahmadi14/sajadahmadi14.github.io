@@ -17,7 +17,7 @@ The only outside code is on the home page: d3-geo and topojson-client, plus worl
 - `og.png` is the 1200×630 gold preview image (made by rendering an HTML card in headless Chrome; bump `og.png?v=` in each page's `<head>` after replacing it) shown when the site is shared on LinkedIn, Slack or email. Each page's `<head>` also has its description and preview tags, and `index.html` has schema.org data that helps Google show your name, photo and profiles.
 - `sitemap.xml` and `robots.txt` help search engines find every page. Update `lastmod` in `sitemap.xml` when you change content.
 - `plane.png` is the paper-plane sketch, cut out with a transparent background, that flies Ahvaz → Tehran → Nashville in the flight log. The cities, dates and scroll timing are in `script.js` under "Flight log" (`CITIES`, `LEGS`, `ZOOM`); the side-panel text is in `index.html`.
-- `cv.pdf` is the CV behind every "CV" button. It is a copy of `CV_ML/Sajad_CV_2026-12-07.pdf` (2-page, December 2026) with the phone number removed.
+- `cv.pdf` is the CV behind every "CV" button. It is a copy of `CV_ML/Sajad_CV_2026-12-08.pdf` (2-page, December 2026) with the phone number removed.
 
 The menu and footer are repeated at the top and bottom of every page. If you add or rename a page, update them in all five files.
 
