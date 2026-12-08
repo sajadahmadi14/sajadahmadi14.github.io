@@ -793,7 +793,7 @@
   const FLAPS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   const flaps = document.querySelectorAll('.flap');
   flaps.forEach((el) => {
-    el.innerHTML = [...el.dataset.text].map((ch) => `<span class="ch">${ch}</span>`).join('');
+    el.innerHTML = [...el.dataset.text].map((ch) => (ch === ' ' ? '<span class="ch gap"> </span>' : `<span class="ch">${ch}</span>`)).join('');
   });
   const flip = (el) => {
     if (el.dataset.busy) return;
@@ -803,7 +803,7 @@
     const id = setInterval(() => {
       const frame = (performance.now() - start) / 45;
       tiles.forEach((tile, i) => {
-        tile.textContent = frame >= 6 + i * 2 ? target[i] : FLAPS[(Math.random() * FLAPS.length) | 0];
+        tile.textContent = target[i] === ' ' || frame >= 6 + i * 2 ? target[i] : FLAPS[(Math.random() * FLAPS.length) | 0];
       });
       if (frame > 6 + tiles.length * 2) { clearInterval(id); delete el.dataset.busy; }
     }, 45);

@@ -1096,6 +1096,7 @@ h2 {
 }
 .b-status::before { content: ""; width: 7px; height: 7px; background: var(--accent-1); }
 .b-status.boarding::before { animation: blink 0.9s steps(1) infinite; }
+.b-status.bonus::before { width: 9px; height: 9px; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); animation: quest-spin 6s linear infinite; }
 .b-go { color: var(--accent-1); }
 .b-go svg { width: 18px; height: 18px; transition: transform 0.25s var(--ease); }
 .board-row:hover .b-go svg { transform: translateX(5px); }
@@ -1119,6 +1120,8 @@ h2 {
   height: 1px;
   background: rgba(0, 0, 0, 0.75);
 }
+.flap .ch.gap { width: 0.5em; background: none; box-shadow: none; }
+.flap .ch.gap::after { display: none; }
 .board-clock { font: 500 13px/1 var(--mono); letter-spacing: 0.14em; color: var(--accent-1); }
 .board-clock span { color: var(--text); }
 

@@ -47,5 +47,5 @@ This folder is the GitHub repository `sajadahmadi14/sajadahmadi14.github.io`.
 GitHub Pages serves the `main` branch, so any change you push goes live at
 https://sajadahmadi14.github.io within a minute or two.
 
-When you change `style.css` or `script.js`, bump the `?v=35` number on the `<link>` and `<script>` tags in every page
-(for example to `?v=35`). Otherwise browsers may keep showing the old files for up to 10 minutes.
+When you change `style.css` or `script.js`, bump the `?v=36` number on the `<link>` and `<script>` tags in every page
+(for example to `?v=36`). Otherwise browsers may keep showing the old files for up to 10 minutes.
