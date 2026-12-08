@@ -10,6 +10,7 @@ The only outside code is on the home page: d3-geo and topojson-client, plus worl
 | Publications (with type filters) | `publications.html` |
 | News | `news.html` |
 | Contact | `contact.html` |
+| Side quests (competitions outside the lab; photos go in `quests/`) | `side-quests.html` |
 
 - `style.css` holds the colors, fonts and layout. Change the variables at the top to restyle the site. The look is "mission control": Vanderbilt gold (`--accent-1`) as the only accent, Unbounded for headings, IBM Plex Sans for text and IBM Plex Mono for labels, cut-corner HUD panels, and faint scanlines.
 - `script.js` runs the animations (starfield, astronaut visor, orbits, flight-log globe, rocket flight, scroll fades, headings that decode letter by letter, the typed tagline ending, the split-flap departures board and the Nashville/Tehran/Ahvaz clocks), the light/dark toggle, the mobile menu, the publication filters and the copy-email button.
@@ -19,7 +20,7 @@ The only outside code is on the home page: d3-geo and topojson-client, plus worl
 - `plane.png` is the paper-plane sketch, cut out with a transparent background, that flies Ahvaz → Tehran → Nashville in the flight log. The cities, dates and scroll timing are in `script.js` under "Flight log" (`CITIES`, `LEGS`, `ZOOM`); the side-panel text is in `index.html`.
 - `cv.pdf` is the CV behind every "CV" button. It is a copy of `CV_ML/Sajad_CV_2026-12-08.pdf` (2-page, December 2026) with the phone number removed.
 
-The menu and footer are repeated at the top and bottom of every page. If you add or rename a page, update them in all five files.
+The menu and footer are repeated at the top and bottom of every page. If you add or rename a page, update them in all six files.
 
 ## Editing
 
@@ -46,5 +47,5 @@ This folder is the GitHub repository `sajadahmadi14/sajadahmadi14.github.io`.
 GitHub Pages serves the `main` branch, so any change you push goes live at
 https://sajadahmadi14.github.io within a minute or two.
 
-When you change `style.css` or `script.js`, bump the `?v=30` number on the `<link>` and `<script>` tags in every page
-(for example to `?v=30`). Otherwise browsers may keep showing the old files for up to 10 minutes.
+When you change `style.css` or `script.js`, bump the `?v=35` number on the `<link>` and `<script>` tags in every page
+(for example to `?v=35`). Otherwise browsers may keep showing the old files for up to 10 minutes.
